@@ -1,0 +1,20 @@
+case,mutation,expected,full,full_ok,full_why,base,base_ok,base_why
+C01,clean,APPROVE,APPROVE,True,,APPROVE,True,
+C02,clean,APPROVE,APPROVE,True,,APPROVE,True,
+C03,clean,APPROVE,APPROVE,True,,APPROVE,True,
+C04,clean,APPROVE,APPROVE,True,,APPROVE,True,
+C05,clean,APPROVE,APPROVE,True,,APPROVE,True,
+C06,name_variant,APPROVE,APPROVE,True,,RETURN,False,Read the bundle: deceased_name matches Read the bundle: pensioner_name
+C07,missing_passbook,RETURN,RETURN,True,From the passbook: document_title was read; From the passbook: document_title contains passbook; From the passbook: is_legible equals true; From the claim form: claimant_name is the same name as From the passbook: account_holder; From the claim form: account_number matches From the passbook: account_number; From the claim form: ifsc matches From the passbook: ifsc; From the passbook: ifsc is a valid IFSC code,REVIEW,False,Read the bundle: account_on_form matches Read the bundle: account_on_passbook; Read the bundle: ifsc_on_form matches Read the bundle: ifsc_on_passbook
+C08,wrong_doc,RETURN,RETURN,True,From the death certificate: document_title contains death certificate; From the death certificate: deceased_name is the same name as From the PPO: pensioner_name; From the claim form: date_of_death matches From the death certificate: date_of_death; From the death certificate: date_of_death is after From the PPO: retirement_date; From the death certificate: date_of_death is before today,REVIEW,False,Read the bundle: death_date_on_form matches Read the bundle: death_date_on_certificate
+C09,nominee_mismatch,REVIEW,REVIEW,True,From the claim form: claimant_name is the same name as From the PPO: nominee_name; From the claim form: relationship matches From the PPO: nominee_relation,RETURN,False,Read the bundle: claimant_name matches Read the bundle: nominee_name
+C10,account_mismatch,RETURN,RETURN,True,From the claim form: account_number matches From the passbook: account_number,RETURN,True,Read the bundle: account_on_form matches Read the bundle: account_on_passbook
+C11,death_before_retire,REVIEW,REVIEW,True,From the death certificate: date_of_death is after From the PPO: retirement_date,APPROVE,False,
+C12,ppo_typo,RETURN,RETURN,True,From the claim form: ppo_number matches From the PPO: ppo_number,RETURN,True,Read the bundle: ppo_on_form matches Read the bundle: ppo_on_ppo
+C13,blur_death_cert,REVIEW,REVIEW,True,From the death certificate: is_legible equals true; From the death certificate: deceased_name is the same name as From the PPO: pensioner_name; From the claim form: date_of_death matches From the death certificate: date_of_death; From the death certificate: date_of_death is after From the PPO: retirement_date; From the death certificate: date_of_death is before today,REVIEW,True,Read the bundle: death_date_on_form matches Read the bundle: death_date_on_certificate
+C14,rotated_ppo,APPROVE,APPROVE,True,,APPROVE,True,
+C15,low_contrast_passbook,APPROVE,APPROVE,True,,APPROVE,True,
+C16,date_mismatch,RETURN,RETURN,True,From the claim form: date_of_death matches From the death certificate: date_of_death,RETURN,True,Read the bundle: death_date_on_form matches Read the bundle: death_date_on_certificate
+C17,ifsc_mismatch,RETURN,RETURN,True,From the claim form: ifsc matches From the passbook: ifsc,RETURN,True,Read the bundle: ifsc_on_form matches Read the bundle: ifsc_on_passbook
+C18,stamp_over_date,APPROVE,APPROVE,True,,APPROVE,True,
+C19,bilingual,APPROVE,APPROVE,True,,APPROVE,True,
