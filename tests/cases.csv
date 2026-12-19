@@ -1,0 +1,20 @@
+case_id,mutation,documents,expected_outcome,reason
+C01,clean,claim_form;death_cert;passbook;ppo,APPROVE,clean set
+C02,clean,claim_form;death_cert;passbook;ppo,APPROVE,clean set
+C03,clean,claim_form;death_cert;passbook;ppo,APPROVE,clean set
+C04,clean,claim_form;death_cert;passbook;ppo,APPROVE,"clean set, husband as nominee"
+C05,clean,claim_form;death_cert;passbook;ppo,APPROVE,clean set
+C06,name_variant,claim_form;death_cert;passbook;ppo,APPROVE,'R. K. Verma' on death certificate = same person (initials)
+C07,missing_passbook,claim_form;death_cert;passbook;ppo,RETURN,passbook not included: a blank page sits in its slot
+C08,wrong_doc,claim_form;death_cert;passbook;ppo,RETURN,electricity bill uploaded instead of death certificate
+C09,nominee_mismatch,claim_form;death_cert;passbook;ppo,REVIEW,claimant is not the nominee named on the PPO
+C10,account_mismatch,claim_form;death_cert;passbook;ppo,RETURN,account number on form differs from passbook
+C11,death_before_retire,claim_form;death_cert;passbook;ppo,REVIEW,date of death earlier than retirement date
+C12,ppo_typo,claim_form;death_cert;passbook;ppo,RETURN,PPO number on claim form has one wrong digit
+C13,blur_death_cert,claim_form;death_cert;passbook;ppo,REVIEW,death certificate unreadable (heavy blur) -> must abstain
+C14,rotated_ppo,claim_form;death_cert;passbook;ppo,APPROVE,"PPO scanned 90 degrees rotated, otherwise clean"
+C15,low_contrast_passbook,claim_form;death_cert;passbook;ppo,APPROVE,"faded passbook photocopy, still readable"
+C16,date_mismatch,claim_form;death_cert;passbook;ppo,RETURN,date of death on form differs from certificate
+C17,ifsc_mismatch,claim_form;death_cert;passbook;ppo,RETURN,IFSC on form differs from passbook
+C18,stamp_over_date,claim_form;death_cert;passbook;ppo,APPROVE,"registrar seal stamped across the date of death, still readable"
+C19,bilingual,claim_form;death_cert;passbook;ppo,APPROVE,"death certificate with Hindi-English (Devanagari) labels, otherwise clean"
