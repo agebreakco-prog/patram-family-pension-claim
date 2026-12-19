@@ -1,0 +1,610 @@
+[
+  {
+    "run": 1,
+    "file": "C15_claim_form.png",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [
+        {
+          "id": "r01",
+          "label": "From the claim form: document_title was read",
+          "status": "pass",
+          "detail": "From the claim form: document_title was read: FORM 14 - CLAIM FOR FAMILY PENSION / To the Branch Manager / Pension Disbursing Bank."
+        },
+        {
+          "id": "r02",
+          "label": "From the claim form: document_title contains family pension",
+          "status": "pass",
+          "detail": "From the claim form: document_title contains “family pension”."
+        },
+        {
+          "id": "r03",
+          "label": "From the death certificate: document_title was read",
+          "status": "pass",
+          "detail": "From the death certificate: document_title was read: GOVERNMENT OF INDIA - DEATH CERTIFICATE / Issued under Section 12/17 of the RBD Act, 1969."
+        },
+        {
+          "id": "r04",
+          "label": "From the death certificate: document_title contains death certificate",
+          "status": "pass",
+          "detail": "From the death certificate: document_title contains “death certificate”."
+        },
+        {
+          "id": "r05",
+          "label": "From the PPO: document_title was read",
+          "status": "pass",
+          "detail": "From the PPO: document_title was read: PENSION PAYMENT ORDER / Central Pension Accounting Office (specimen)."
+        },
+        {
+          "id": "r06",
+          "label": "From the PPO: document_title contains pension payment order",
+          "status": "pass",
+          "detail": "From the PPO: document_title contains “pension payment order”."
+        },
+        {
+          "id": "r07",
+          "label": "From the passbook: document_title was read",
+          "status": "pass",
+          "detail": "From the passbook: document_title was read: CANARA BANK / Savings Account Passbook - first page."
+        },
+        {
+          "id": "r08",
+          "label": "From the passbook: document_title contains passbook",
+          "status": "pass",
+          "detail": "From the passbook: document_title contains “passbook”."
+        },
+        {
+          "id": "r09",
+          "label": "From the claim form: is_legible equals true",
+          "status": "pass",
+          "detail": "From the claim form: is_legible is true."
+        },
+        {
+          "id": "r10",
+          "label": "From the death certificate: is_legible equals true",
+          "status": "pass",
+          "detail": "From the death certificate: is_legible is true."
+        },
+        {
+          "id": "r11",
+          "label": "From the PPO: is_legible equals true",
+          "status": "pass",
+          "detail": "From the PPO: is_legible is true."
+        },
+        {
+          "id": "r12",
+          "label": "From the passbook: is_legible equals true",
+          "status": "pass",
+          "detail": "From the passbook: is_legible is true."
+        },
+        {
+          "id": "r13",
+          "label": "From the death certificate: deceased_name is the same name as From the PPO: pensioner_name",
+          "status": "pass",
+          "detail": "From the death certificate: deceased_name (Joseph Thomas) and From the PPO: pensioner_name (Joseph Thomas) are the same name: 100% alike, at least 85%."
+        },
+        {
+          "id": "r14",
+          "label": "From the claim form: pensioner_name is the same name as From the PPO: pensioner_name",
+          "status": "pass",
+          "detail": "From the claim form: pensioner_name (Joseph Thomas) and From the PPO: pensioner_name (Joseph Thomas) are the same name: 100% alike, at least 85%."
+        },
+        {
+          "id": "r15",
+          "label": "From the claim form: ppo_number matches From the PPO: ppo_number",
+          "status": "pass",
+          "detail": "From the claim form: ppo_number and From the PPO: ppo_number agree: PPO/KL/2012/064821."
+        },
+        {
+          "id": "r16",
+          "label": "From the claim form: claimant_name is the same name as From the PPO: nominee_name",
+          "status": "pass",
+          "detail": "From the claim form: claimant_name (Mary Joseph) and From the PPO: nominee_name (Mary Joseph) are the same name: 100% alike, at least 85%."
+        },
+        {
+          "id": "r17",
+          "label": "From the claim form: relationship matches From the PPO: nominee_relation",
+          "status": "pass",
+          "detail": "From the claim form: relationship and From the PPO: nominee_relation agree: Wife."
+        },
+        {
+          "id": "r18",
+          "label": "From the claim form: claimant_name is the same name as From the passbook: account_holder",
+          "status": "pass",
+          "detail": "From the claim form: claimant_name (Mary Joseph) and From the passbook: account_holder (Mary Joseph) are the same name: 100% alike, at least 85%."
+        },
+        {
+          "id": "r19",
+          "label": "From the claim form: account_number matches From the passbook: account_number",
+          "status": "pass",
+          "detail": "From the claim form: account_number and From the passbook: account_number agree: 40201000913."
+        },
+        {
+          "id": "r20",
+          "label": "From the claim form: ifsc matches From the passbook: ifsc",
+          "status": "pass",
+          "detail": "From the claim form: ifsc and From the passbook: ifsc agree: CNRB0004020."
+        },
+        {
+          "id": "r21",
+          "label": "From the passbook: ifsc is a valid IFSC code",
+          "status": "pass",
+          "detail": "CNRB0004020 passes the IFSC code checks."
+        },
+        {
+          "id": "r22",
+          "label": "From the claim form: date_of_death matches From the death certificate: date_of_death",
+          "status": "pass",
+          "detail": "From the claim form: date_of_death and From the death certificate: date_of_death agree: 27/07/2026."
+        },
+        {
+          "id": "r23",
+          "label": "From the death certificate: date_of_death is after From the PPO: retirement_date",
+          "status": "pass",
+          "detail": "From the death certificate: date_of_death is 27/07/2026, after From the PPO: retirement_date (30/04/2012)."
+        },
+        {
+          "id": "r24",
+          "label": "From the death certificate: date_of_death is before today",
+          "status": "pass",
+          "detail": "From the death certificate: date_of_death is 27/07/2026, before today (19/12/2026)."
+        }
+      ],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "approve",
+        "title": "Passes every check",
+        "summary": "All 24 checks passed."
+      }
+    },
+    "facts": {
+      "e1": {
+        "document_title": "FORM 14 - CLAIM FOR FAMILY PENSION / To the Branch Manager / Pension Disbursing Bank",
+        "is_legible": true,
+        "claimant_name": "Mary Joseph",
+        "relationship": "Wife",
+        "pensioner_name": "Joseph Thomas",
+        "ppo_number": "PPO/KL/2012/064821",
+        "date_of_death": "27/07/2026",
+        "account_number": "40201000913",
+        "ifsc": "CNRB0004020"
+      },
+      "e2": {
+        "document_title": "GOVERNMENT OF INDIA - DEATH CERTIFICATE / Issued under Section 12/17 of the RBD Act, 1969",
+        "is_legible": true,
+        "deceased_name": "Joseph Thomas",
+        "date_of_death": "27/07/2026",
+        "registration_number": "DKOC202687294"
+      },
+      "e3": {
+        "document_title": "PENSION PAYMENT ORDER / Central Pension Accounting Office (specimen)",
+        "is_legible": true,
+        "ppo_number": "PPO/KL/2012/064821",
+        "pensioner_name": "Joseph Thomas",
+        "retirement_date": "30/04/2012",
+        "nominee_name": "Mary Joseph",
+        "nominee_relation": "Wife"
+      },
+      "e4": {
+        "document_title": "CANARA BANK / Savings Account Passbook - first page",
+        "is_legible": true,
+        "account_holder": "Mary Joseph",
+        "account_number": "40201000913",
+        "ifsc": "CNRB0004020"
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: C15_claim_form.png",
+      "startedAt": 1797688439919,
+      "endedAt": 1797688448489,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "Claim form",
+          "type": "document",
+          "start": 1797688439919,
+          "end": 1797688440883,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "d2",
+          "title": "Death certificate",
+          "type": "document",
+          "start": 1797688440883,
+          "end": 1797688442414,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "e1",
+          "title": "From the claim form",
+          "type": "extract",
+          "start": 1797688440884,
+          "end": 1797688443260,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: document_title (text; the title and the subtitle printed at the top of the page, joined with ' / '. Empty if the page is blank.), is_legible (true or false; false if the page is too blurred, faded or damaged to read its values with confidence, true otherwise), claimant_name (text; Name of claimant, as written Leave it empty if you cannot read it clearly; never guess.), relationship (text; Relationship to pensioner, one word such as Wife or Husband Leave it empty if you cannot read it clearly; never guess.), pensioner_name (text; Name of deceased pensioner Leave it empty if you cannot read it clearly; never guess.), ppo_number (a code written with no spaces; PPO number exactly as written, with the slashes Leave it empty if you cannot read it clearly; never guess.), date_of_death (a date written DD/MM/YYYY; Date of death written on the form Leave it empty if you cannot read it clearly; never guess.), account_number (a code written with no spaces; Claimant bank account no., digits only Leave it empty if you cannot read it clearly; never guess.), ifsc (a code written with no spaces; IFSC, 11 characters Leave it empty if you cannot read it clearly; never guess.). Use null for anything that is not on the page.",
+          "answer": "{\"document_title\": \"FORM 14 - CLAIM FOR FAMILY PENSION / To the Branch Manager / Pension Disbursing Bank\", \"is_legible\": true, \"claimant_name\": \"Mary Joseph\", \"relationship\": \"Wife\", \"pensioner_name\": \"Joseph Thomas\", \"ppo_number\": \"PPO/KL/2012/064821\", \"date_of_death\": \"27-07-2026\", \"account_number\": \"40201000913\", \"ifsc\": \"CNRB0004020\"}",
+          "retries": 0
+        },
+        {
+          "block": "d3",
+          "title": "Pension Payment Order",
+          "type": "document",
+          "start": 1797688442414,
+          "end": 1797688443240,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "d4",
+          "title": "Bank passbook",
+          "type": "document",
+          "start": 1797688443240,
+          "end": 1797688444552,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "e2",
+          "title": "From the death certificate",
+          "type": "extract",
+          "start": 1797688443260,
+          "end": 1797688444823,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: document_title (text; the title and the subtitle printed at the top of the page, joined with ' / '. Empty if the page is blank.), is_legible (true or false; false if the page is too blurred, faded or damaged to read its values with confidence, true otherwise), deceased_name (text; Name of deceased, in English Leave it empty if you cannot read it clearly; never guess.), date_of_death (a date written DD/MM/YYYY; Date of death Leave it empty if you cannot read it clearly; never guess.), registration_number (a code written with no spaces; Registration no. Leave it empty if you cannot read it clearly; never guess.). Use null for anything that is not on the page.",
+          "answer": "{\"document_title\": \"GOVERNMENT OF INDIA - DEATH CERTIFICATE / Issued under Section 12/17 of the RBD Act, 1969\", \"is_legible\": true, \"deceased_name\": \"Joseph Thomas\", \"date_of_death\": \"27-07-2026\", \"registration_number\": \"D-KOC-2026-87294\"}",
+          "retries": 0
+        },
+        {
+          "block": "e3",
+          "title": "From the PPO",
+          "type": "extract",
+          "start": 1797688444823,
+          "end": 1797688446942,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: document_title (text; the title and the subtitle printed at the top of the page, joined with ' / '. Empty if the page is blank.), is_legible (true or false; false if the page is too blurred, faded or damaged to read its values with confidence, true otherwise), ppo_number (a code written with no spaces; PPO number exactly as printed, with the slashes Leave it empty if you cannot read it clearly; never guess.), pensioner_name (text; Name of pensioner Leave it empty if you cannot read it clearly; never guess.), retirement_date (a date written DD/MM/YYYY; Date of retirement Leave it empty if you cannot read it clearly; never guess.), nominee_name (text; Family pension nominee: the person's name Leave it empty if you cannot read it clearly; never guess.), nominee_relation (text; Relationship of nominee, one word such as Wife or Husband Leave it empty if you cannot read it clearly; never guess.). Use null for anything that is not on the page.",
+          "answer": "{\"document_title\": \"PENSION PAYMENT ORDER / Central Pension Accounting Office (specimen)\", \"is_legible\": true, \"ppo_number\": \"PPO/KL/2012/064821\", \"pensioner_name\": \"Joseph Thomas\", \"retirement_date\": \"30-04-2012\", \"nominee_name\": \"Mary Joseph\", \"nominee_relation\": \"Wife\"}",
+          "retries": 0
+        },
+        {
+          "block": "e4",
+          "title": "From the passbook",
+          "type": "extract",
+          "start": 1797688446942,
+          "end": 1797688448489,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: document_title (text; the title and the subtitle printed at the top of the page, joined with ' / '. Empty if the page is blank.), is_legible (true or false; false if the page is too blurred, faded or damaged to read its values with confidence, true otherwise), account_holder (text; Account holder name Leave it empty if you cannot read it clearly; never guess.), account_number (a code written with no spaces; Account number, digits only Leave it empty if you cannot read it clearly; never guess.), ifsc (a code written with no spaces; IFSC, 11 characters Leave it empty if you cannot read it clearly; never guess.). Use null for anything that is not on the page.",
+          "answer": "{\"document_title\": \"CANARA BANK / Savings Account Passbook - first page\", \"is_legible\": true, \"account_holder\": \"Mary Joseph\", \"account_number\": \"40201000913\", \"ifsc\": \"CNRB0004020\"}",
+          "retries": 0
+        },
+        {
+          "block": "c1",
+          "title": "Family pension checks",
+          "type": "check",
+          "start": 1797688448489,
+          "end": 1797688448489,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 2,
+    "file": "C16_claim_form.png",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [
+        {
+          "id": "r01",
+          "label": "From the claim form: document_title was read",
+          "status": "pass",
+          "detail": "From the claim form: document_title was read: FORM 14 - CLAIM FOR FAMILY PENSION / To the Branch Manager / Pension Disbursing Bank."
+        },
+        {
+          "id": "r02",
+          "label": "From the claim form: document_title contains family pension",
+          "status": "pass",
+          "detail": "From the claim form: document_title contains “family pension”."
+        },
+        {
+          "id": "r03",
+          "label": "From the death certificate: document_title was read",
+          "status": "pass",
+          "detail": "From the death certificate: document_title was read: GOVERNMENT OF INDIA - DEATH CERTIFICATE / Issued under Section 12/17 of the RBD Act, 1969."
+        },
+        {
+          "id": "r04",
+          "label": "From the death certificate: document_title contains death certificate",
+          "status": "pass",
+          "detail": "From the death certificate: document_title contains “death certificate”."
+        },
+        {
+          "id": "r05",
+          "label": "From the PPO: document_title was read",
+          "status": "pass",
+          "detail": "From the PPO: document_title was read: PENSION PAYMENT ORDER / Central Pension Accounting Office (specimen)."
+        },
+        {
+          "id": "r06",
+          "label": "From the PPO: document_title contains pension payment order",
+          "status": "pass",
+          "detail": "From the PPO: document_title contains “pension payment order”."
+        },
+        {
+          "id": "r07",
+          "label": "From the passbook: document_title was read",
+          "status": "pass",
+          "detail": "From the passbook: document_title was read: STATE BANK OF INDIA / Savings Account Passbook - first page."
+        },
+        {
+          "id": "r08",
+          "label": "From the passbook: document_title contains passbook",
+          "status": "pass",
+          "detail": "From the passbook: document_title contains “passbook”."
+        },
+        {
+          "id": "r09",
+          "label": "From the claim form: is_legible equals true",
+          "status": "pass",
+          "detail": "From the claim form: is_legible is true."
+        },
+        {
+          "id": "r10",
+          "label": "From the death certificate: is_legible equals true",
+          "status": "pass",
+          "detail": "From the death certificate: is_legible is true."
+        },
+        {
+          "id": "r11",
+          "label": "From the PPO: is_legible equals true",
+          "status": "pass",
+          "detail": "From the PPO: is_legible is true."
+        },
+        {
+          "id": "r12",
+          "label": "From the passbook: is_legible equals true",
+          "status": "pass",
+          "detail": "From the passbook: is_legible is true."
+        },
+        {
+          "id": "r13",
+          "label": "From the death certificate: deceased_name is the same name as From the PPO: pensioner_name",
+          "status": "pass",
+          "detail": "From the death certificate: deceased_name (Ramesh Kumar Verma) and From the PPO: pensioner_name (Ramesh Kumar Verma) are the same name: 100% alike, at least 85%."
+        },
+        {
+          "id": "r14",
+          "label": "From the claim form: pensioner_name is the same name as From the PPO: pensioner_name",
+          "status": "pass",
+          "detail": "From the claim form: pensioner_name (Ramesh Kumar Verma) and From the PPO: pensioner_name (Ramesh Kumar Verma) are the same name: 100% alike, at least 85%."
+        },
+        {
+          "id": "r15",
+          "label": "From the claim form: ppo_number matches From the PPO: ppo_number",
+          "status": "pass",
+          "detail": "From the claim form: ppo_number and From the PPO: ppo_number agree: PPO/DL/2011/048213."
+        },
+        {
+          "id": "r16",
+          "label": "From the claim form: claimant_name is the same name as From the PPO: nominee_name",
+          "status": "pass",
+          "detail": "From the claim form: claimant_name (Sunita Verma) and From the PPO: nominee_name (Sunita Verma) are the same name: 100% alike, at least 85%."
+        },
+        {
+          "id": "r17",
+          "label": "From the claim form: relationship matches From the PPO: nominee_relation",
+          "status": "pass",
+          "detail": "From the claim form: relationship and From the PPO: nominee_relation agree: Wife."
+        },
+        {
+          "id": "r18",
+          "label": "From the claim form: claimant_name is the same name as From the passbook: account_holder",
+          "status": "pass",
+          "detail": "From the claim form: claimant_name (Sunita Verma) and From the passbook: account_holder (Sunita Verma) are the same name: 100% alike, at least 85%."
+        },
+        {
+          "id": "r19",
+          "label": "From the claim form: account_number matches From the passbook: account_number",
+          "status": "pass",
+          "detail": "From the claim form: account_number and From the passbook: account_number agree: 30112045567."
+        },
+        {
+          "id": "r20",
+          "label": "From the claim form: ifsc matches From the passbook: ifsc",
+          "status": "pass",
+          "detail": "From the claim form: ifsc and From the passbook: ifsc agree: SBIN0001234."
+        },
+        {
+          "id": "r21",
+          "label": "From the passbook: ifsc is a valid IFSC code",
+          "status": "pass",
+          "detail": "SBIN0001234 passes the IFSC code checks."
+        },
+        {
+          "id": "r22",
+          "label": "From the claim form: date_of_death matches From the death certificate: date_of_death",
+          "status": "fail",
+          "detail": "From the claim form: date_of_death is 04/09/2026 but From the death certificate: date_of_death is 14/09/2026."
+        },
+        {
+          "id": "r23",
+          "label": "From the death certificate: date_of_death is after From the PPO: retirement_date",
+          "status": "pass",
+          "detail": "From the death certificate: date_of_death is 14/09/2026, after From the PPO: retirement_date (31/03/2011)."
+        },
+        {
+          "id": "r24",
+          "label": "From the death certificate: date_of_death is before today",
+          "status": "pass",
+          "detail": "From the death certificate: date_of_death is 14/09/2026, before today (19/12/2026)."
+        }
+      ],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "reject",
+        "title": "Does not pass",
+        "summary": "1 of 24 checks failed: From the claim form: date_of_death matches From the death certificate: date_of_death."
+      }
+    },
+    "facts": {
+      "e1": {
+        "document_title": "FORM 14 - CLAIM FOR FAMILY PENSION / To the Branch Manager / Pension Disbursing Bank",
+        "is_legible": true,
+        "claimant_name": "Sunita Verma",
+        "relationship": "Wife",
+        "pensioner_name": "Ramesh Kumar Verma",
+        "ppo_number": "PPO/DL/2011/048213",
+        "date_of_death": "04/09/2026",
+        "account_number": "30112045567",
+        "ifsc": "SBIN0001234"
+      },
+      "e2": {
+        "document_title": "GOVERNMENT OF INDIA - DEATH CERTIFICATE / Issued under Section 12/17 of the RBD Act, 1969",
+        "is_legible": true,
+        "deceased_name": "Ramesh Kumar Verma",
+        "date_of_death": "14/09/2026",
+        "registration_number": "DNEW202640308"
+      },
+      "e3": {
+        "document_title": "PENSION PAYMENT ORDER / Central Pension Accounting Office (specimen)",
+        "is_legible": true,
+        "ppo_number": "PPO/DL/2011/048213",
+        "pensioner_name": "Ramesh Kumar Verma",
+        "retirement_date": "31/03/2011",
+        "nominee_name": "Sunita Verma",
+        "nominee_relation": "Wife"
+      },
+      "e4": {
+        "document_title": "STATE BANK OF INDIA / Savings Account Passbook - first page",
+        "is_legible": true,
+        "account_holder": "Sunita Verma",
+        "account_number": "30112045567",
+        "ifsc": "SBIN0001234"
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: C16_claim_form.png",
+      "startedAt": 1797688439922,
+      "endedAt": 1797688450122,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "Claim form",
+          "type": "document",
+          "start": 1797688439923,
+          "end": 1797688440981,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "d2",
+          "title": "Death certificate",
+          "type": "document",
+          "start": 1797688440981,
+          "end": 1797688441953,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "e1",
+          "title": "From the claim form",
+          "type": "extract",
+          "start": 1797688440982,
+          "end": 1797688443915,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: document_title (text; the title and the subtitle printed at the top of the page, joined with ' / '. Empty if the page is blank.), is_legible (true or false; false if the page is too blurred, faded or damaged to read its values with confidence, true otherwise), claimant_name (text; Name of claimant, as written Leave it empty if you cannot read it clearly; never guess.), relationship (text; Relationship to pensioner, one word such as Wife or Husband Leave it empty if you cannot read it clearly; never guess.), pensioner_name (text; Name of deceased pensioner Leave it empty if you cannot read it clearly; never guess.), ppo_number (a code written with no spaces; PPO number exactly as written, with the slashes Leave it empty if you cannot read it clearly; never guess.), date_of_death (a date written DD/MM/YYYY; Date of death written on the form Leave it empty if you cannot read it clearly; never guess.), account_number (a code written with no spaces; Claimant bank account no., digits only Leave it empty if you cannot read it clearly; never guess.), ifsc (a code written with no spaces; IFSC, 11 characters Leave it empty if you cannot read it clearly; never guess.). Use null for anything that is not on the page.",
+          "answer": "{\"document_title\": \"FORM 14 - CLAIM FOR FAMILY PENSION / To the Branch Manager / Pension Disbursing Bank\", \"is_legible\": true, \"claimant_name\": \"Sunita Verma\", \"relationship\": \"Wife\", \"pensioner_name\": \"Ramesh Kumar Verma\", \"ppo_number\": \"PPO/DL/2011/048213\", \"date_of_death\": \"04-09-2026\", \"account_number\": \"30112045567\", \"ifsc\": \"SBIN0001234\"}",
+          "retries": 1
+        },
+        {
+          "block": "d3",
+          "title": "Pension Payment Order",
+          "type": "document",
+          "start": 1797688441953,
+          "end": 1797688442854,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "d4",
+          "title": "Bank passbook",
+          "type": "document",
+          "start": 1797688442854,
+          "end": 1797688443567,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "e2",
+          "title": "From the death certificate",
+          "type": "extract",
+          "start": 1797688443915,
+          "end": 1797688446685,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: document_title (text; the title and the subtitle printed at the top of the page, joined with ' / '. Empty if the page is blank.), is_legible (true or false; false if the page is too blurred, faded or damaged to read its values with confidence, true otherwise), deceased_name (text; Name of deceased, in English Leave it empty if you cannot read it clearly; never guess.), date_of_death (a date written DD/MM/YYYY; Date of death Leave it empty if you cannot read it clearly; never guess.), registration_number (a code written with no spaces; Registration no. Leave it empty if you cannot read it clearly; never guess.). Use null for anything that is not on the page.",
+          "answer": "{\"document_title\": \"GOVERNMENT OF INDIA - DEATH CERTIFICATE / Issued under Section 12/17 of the RBD Act, 1969\", \"is_legible\": true, \"deceased_name\": \"Ramesh Kumar Verma\", \"date_of_death\": \"14/09/2026\", \"registration_number\": \"D-NEW-2026-40308\"}",
+          "retries": 1
+        },
+        {
+          "block": "e3",
+          "title": "From the PPO",
+          "type": "extract",
+          "start": 1797688446685,
+          "end": 1797688448683,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: document_title (text; the title and the subtitle printed at the top of the page, joined with ' / '. Empty if the page is blank.), is_legible (true or false; false if the page is too blurred, faded or damaged to read its values with confidence, true otherwise), ppo_number (a code written with no spaces; PPO number exactly as printed, with the slashes Leave it empty if you cannot read it clearly; never guess.), pensioner_name (text; Name of pensioner Leave it empty if you cannot read it clearly; never guess.), retirement_date (a date written DD/MM/YYYY; Date of retirement Leave it empty if you cannot read it clearly; never guess.), nominee_name (text; Family pension nominee: the person's name Leave it empty if you cannot read it clearly; never guess.), nominee_relation (text; Relationship of nominee, one word such as Wife or Husband Leave it empty if you cannot read it clearly; never guess.). Use null for anything that is not on the page.",
+          "answer": "{\"document_title\": \"PENSION PAYMENT ORDER / Central Pension Accounting Office (specimen)\", \"is_legible\": true, \"ppo_number\": \"PPO/DL/2011/048213\", \"pensioner_name\": \"Ramesh Kumar Verma\", \"retirement_date\": \"31-03-2011\", \"nominee_name\": \"Sunita Verma\", \"nominee_relation\": \"Wife\"}",
+          "retries": 0
+        },
+        {
+          "block": "e4",
+          "title": "From the passbook",
+          "type": "extract",
+          "start": 1797688448683,
+          "end": 1797688450122,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: document_title (text; the title and the subtitle printed at the top of the page, joined with ' / '. Empty if the page is blank.), is_legible (true or false; false if the page is too blurred, faded or damaged to read its values with confidence, true otherwise), account_holder (text; Account holder name Leave it empty if you cannot read it clearly; never guess.), account_number (a code written with no spaces; Account number, digits only Leave it empty if you cannot read it clearly; never guess.), ifsc (a code written with no spaces; IFSC, 11 characters Leave it empty if you cannot read it clearly; never guess.). Use null for anything that is not on the page.",
+          "answer": "{\"document_title\": \"STATE BANK OF INDIA / Savings Account Passbook - first page\", \"is_legible\": true, \"account_holder\": \"Sunita Verma\", \"account_number\": \"30112045567\", \"ifsc\": \"SBIN0001234\"}",
+          "retries": 0
+        },
+        {
+          "block": "c1",
+          "title": "Family pension checks",
+          "type": "check",
+          "start": 1797688450122,
+          "end": 1797688450122,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        }
+      ]
+    }
+  }
+]

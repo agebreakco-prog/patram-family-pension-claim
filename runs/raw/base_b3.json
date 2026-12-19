@@ -1,0 +1,662 @@
+[
+  {
+    "run": 1,
+    "file": "C07_bundle.png",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [
+        {
+          "id": "r01",
+          "label": "Read the bundle: deceased_name matches Read the bundle: pensioner_name",
+          "status": "pass",
+          "detail": "Read the bundle: deceased_name and Read the bundle: pensioner_name agree: Abdul Rahim Shaikh."
+        },
+        {
+          "id": "r02",
+          "label": "Read the bundle: ppo_on_form matches Read the bundle: ppo_on_ppo",
+          "status": "pass",
+          "detail": "Read the bundle: ppo_on_form and Read the bundle: ppo_on_ppo agree: PPO/MH/2009/117045."
+        },
+        {
+          "id": "r03",
+          "label": "Read the bundle: claimant_name matches Read the bundle: nominee_name",
+          "status": "pass",
+          "detail": "Read the bundle: claimant_name and Read the bundle: nominee_name agree: Nasreen Shaikh."
+        },
+        {
+          "id": "r04",
+          "label": "Read the bundle: account_on_form matches Read the bundle: account_on_passbook",
+          "status": "flag",
+          "detail": "Read the bundle: account_on_passbook was not read, so the two could not be compared."
+        },
+        {
+          "id": "r05",
+          "label": "Read the bundle: ifsc_on_form matches Read the bundle: ifsc_on_passbook",
+          "status": "flag",
+          "detail": "Read the bundle: ifsc_on_passbook was not read, so the two could not be compared."
+        },
+        {
+          "id": "r06",
+          "label": "Read the bundle: death_date_on_form matches Read the bundle: death_date_on_certificate",
+          "status": "pass",
+          "detail": "Read the bundle: death_date_on_form and Read the bundle: death_date_on_certificate agree: 02-11-2026."
+        }
+      ],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "refer",
+        "title": "Marked for human review",
+        "summary": "2 of 6 checks are marked for human review: Read the bundle: account_on_form matches Read the bundle: account_on_passbook; Read the bundle: ifsc_on_form matches Read the bundle: ifsc_on_passbook."
+      }
+    },
+    "facts": {
+      "e1": {
+        "claimant_name": "Nasreen Shaikh",
+        "pensioner_name": "Abdul Rahim Shaikh",
+        "deceased_name": "Abdul Rahim Shaikh",
+        "ppo_on_form": "PPO/MH/2009/117045",
+        "ppo_on_ppo": "PPO/MH/2009/117045",
+        "nominee_name": "Nasreen Shaikh",
+        "account_on_form": "52100078812",
+        "account_on_passbook": null,
+        "ifsc_on_form": "BKID0005210",
+        "ifsc_on_passbook": null,
+        "death_date_on_form": "02-11-2026",
+        "death_date_on_certificate": "02-11-2026"
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: C07_bundle.png",
+      "startedAt": 1797688891334,
+      "endedAt": 1797688895689,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "Claim bundle",
+          "type": "document",
+          "start": 1797688891335,
+          "end": 1797688892601,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "e1",
+          "title": "Read the bundle",
+          "type": "extract",
+          "start": 1797688892601,
+          "end": 1797688895689,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: claimant_name (text), pensioner_name (text), deceased_name (text), ppo_on_form (text), ppo_on_ppo (text), nominee_name (text), account_on_form (text), account_on_passbook (text), ifsc_on_form (text), ifsc_on_passbook (text), death_date_on_form (text), death_date_on_certificate (text). Use null for anything that is not on the page.",
+          "answer": "{\"claimant_name\": \"Nasreen Shaikh\", \"pensioner_name\": \"Abdul Rahim Shaikh\", \"deceased_name\": \"Abdul Rahim Shaikh\", \"ppo_on_form\": \"PPO/MH/2009/117045\", \"ppo_on_ppo\": \"PPO/MH/2009/117045\", \"nominee_name\": \"Nasreen Shaikh\", \"account_on_form\": \"52100078812\", \"account_on_passbook\": null, \"ifsc_on_form\": \"BKID0005210\", \"ifsc_on_passbook\": null, \"death_date_on_form\": \"02-11-2026\", \"death_date_on_certificate\": \"02-11-2026\"}",
+          "retries": 1
+        },
+        {
+          "block": "c1",
+          "title": "Match the fields",
+          "type": "check",
+          "start": 1797688895689,
+          "end": 1797688895689,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 2,
+    "file": "C08_bundle.png",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [
+        {
+          "id": "r01",
+          "label": "Read the bundle: deceased_name matches Read the bundle: pensioner_name",
+          "status": "pass",
+          "detail": "Read the bundle: deceased_name and Read the bundle: pensioner_name agree: Lakshmi Narayanan."
+        },
+        {
+          "id": "r02",
+          "label": "Read the bundle: ppo_on_form matches Read the bundle: ppo_on_ppo",
+          "status": "pass",
+          "detail": "Read the bundle: ppo_on_form and Read the bundle: ppo_on_ppo agree: PPO/TN/2014/093377."
+        },
+        {
+          "id": "r03",
+          "label": "Read the bundle: claimant_name matches Read the bundle: nominee_name",
+          "status": "pass",
+          "detail": "Read the bundle: claimant_name and Read the bundle: nominee_name agree: Kamala Narayanan."
+        },
+        {
+          "id": "r04",
+          "label": "Read the bundle: account_on_form matches Read the bundle: account_on_passbook",
+          "status": "pass",
+          "detail": "Read the bundle: account_on_form and Read the bundle: account_on_passbook agree: 60440012239."
+        },
+        {
+          "id": "r05",
+          "label": "Read the bundle: ifsc_on_form matches Read the bundle: ifsc_on_passbook",
+          "status": "pass",
+          "detail": "Read the bundle: ifsc_on_form and Read the bundle: ifsc_on_passbook agree: IOBA0000604."
+        },
+        {
+          "id": "r06",
+          "label": "Read the bundle: death_date_on_form matches Read the bundle: death_date_on_certificate",
+          "status": "flag",
+          "detail": "Read the bundle: death_date_on_certificate was not read, so the two could not be compared."
+        }
+      ],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "refer",
+        "title": "Marked for human review",
+        "summary": "1 of 6 checks are marked for human review: Read the bundle: death_date_on_form matches Read the bundle: death_date_on_certificate."
+      }
+    },
+    "facts": {
+      "e1": {
+        "claimant_name": "Kamala Narayanan",
+        "pensioner_name": "Lakshmi Narayanan",
+        "deceased_name": "Lakshmi Narayanan",
+        "ppo_on_form": "PPO/TN/2014/093377",
+        "ppo_on_ppo": "PPO/TN/2014/093377",
+        "nominee_name": "Kamala Narayanan",
+        "account_on_form": "60440012239",
+        "account_on_passbook": "60440012239",
+        "ifsc_on_form": "IOBA0000604",
+        "ifsc_on_passbook": "IOBA0000604",
+        "death_date_on_form": "21-10-2026",
+        "death_date_on_certificate": null
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: C08_bundle.png",
+      "startedAt": 1797688891339,
+      "endedAt": 1797688896088,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "Claim bundle",
+          "type": "document",
+          "start": 1797688891339,
+          "end": 1797688893011,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "e1",
+          "title": "Read the bundle",
+          "type": "extract",
+          "start": 1797688893011,
+          "end": 1797688896088,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: claimant_name (text), pensioner_name (text), deceased_name (text), ppo_on_form (text), ppo_on_ppo (text), nominee_name (text), account_on_form (text), account_on_passbook (text), ifsc_on_form (text), ifsc_on_passbook (text), death_date_on_form (text), death_date_on_certificate (text). Use null for anything that is not on the page.",
+          "answer": "{\"claimant_name\": \"Kamala Narayanan\", \"pensioner_name\": \"Lakshmi Narayanan\", \"deceased_name\": \"Lakshmi Narayanan\", \"ppo_on_form\": \"PPO/TN/2014/093377\", \"ppo_on_ppo\": \"PPO/TN/2014/093377\", \"nominee_name\": \"Kamala Narayanan\", \"account_on_form\": \"60440012239\", \"account_on_passbook\": \"60440012239\", \"ifsc_on_form\": \"IOBA0000604\", \"ifsc_on_passbook\": \"IOBA0000604\", \"death_date_on_form\": \"21-10-2026\", \"death_date_on_certificate\": null}",
+          "retries": 0
+        },
+        {
+          "block": "c1",
+          "title": "Match the fields",
+          "type": "check",
+          "start": 1797688896088,
+          "end": 1797688896088,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 3,
+    "file": "C09_bundle.png",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [
+        {
+          "id": "r01",
+          "label": "Read the bundle: deceased_name matches Read the bundle: pensioner_name",
+          "status": "pass",
+          "detail": "Read the bundle: deceased_name and Read the bundle: pensioner_name agree: Gurpreet Kaur Sandhu."
+        },
+        {
+          "id": "r02",
+          "label": "Read the bundle: ppo_on_form matches Read the bundle: ppo_on_ppo",
+          "status": "pass",
+          "detail": "Read the bundle: ppo_on_form and Read the bundle: ppo_on_ppo agree: PPO/PB/2016/021590."
+        },
+        {
+          "id": "r03",
+          "label": "Read the bundle: claimant_name matches Read the bundle: nominee_name",
+          "status": "fail",
+          "detail": "Read the bundle: claimant_name is Harjit Singh Sandhu but Read the bundle: nominee_name is Manpreet Kaur Sandhu."
+        },
+        {
+          "id": "r04",
+          "label": "Read the bundle: account_on_form matches Read the bundle: account_on_passbook",
+          "status": "pass",
+          "detail": "Read the bundle: account_on_form and Read the bundle: account_on_passbook agree: 11223300457."
+        },
+        {
+          "id": "r05",
+          "label": "Read the bundle: ifsc_on_form matches Read the bundle: ifsc_on_passbook",
+          "status": "pass",
+          "detail": "Read the bundle: ifsc_on_form and Read the bundle: ifsc_on_passbook agree: PUNB0112200."
+        },
+        {
+          "id": "r06",
+          "label": "Read the bundle: death_date_on_form matches Read the bundle: death_date_on_certificate",
+          "status": "pass",
+          "detail": "Read the bundle: death_date_on_form and Read the bundle: death_date_on_certificate agree: 08-08-2026."
+        }
+      ],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "reject",
+        "title": "Does not pass",
+        "summary": "1 of 6 checks failed: Read the bundle: claimant_name matches Read the bundle: nominee_name."
+      }
+    },
+    "facts": {
+      "e1": {
+        "claimant_name": "Harjit Singh Sandhu",
+        "pensioner_name": "Gurpreet Kaur Sandhu",
+        "deceased_name": "Gurpreet Kaur Sandhu",
+        "ppo_on_form": "PPO/PB/2016/021590",
+        "ppo_on_ppo": "PPO/PB/2016/021590",
+        "nominee_name": "Manpreet Kaur Sandhu",
+        "account_on_form": "11223300457",
+        "account_on_passbook": "11223300457",
+        "ifsc_on_form": "PUNB0112200",
+        "ifsc_on_passbook": "PUNB0112200",
+        "death_date_on_form": "08-08-2026",
+        "death_date_on_certificate": "08-08-2026"
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: C09_bundle.png",
+      "startedAt": 1797688895690,
+      "endedAt": 1797688900194,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "Claim bundle",
+          "type": "document",
+          "start": 1797688895690,
+          "end": 1797688896967,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "e1",
+          "title": "Read the bundle",
+          "type": "extract",
+          "start": 1797688896967,
+          "end": 1797688900194,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: claimant_name (text), pensioner_name (text), deceased_name (text), ppo_on_form (text), ppo_on_ppo (text), nominee_name (text), account_on_form (text), account_on_passbook (text), ifsc_on_form (text), ifsc_on_passbook (text), death_date_on_form (text), death_date_on_certificate (text). Use null for anything that is not on the page.",
+          "answer": "{\"claimant_name\": \"Harjit Singh Sandhu\", \"pensioner_name\": \"Gurpreet Kaur Sandhu\", \"deceased_name\": \"Gurpreet Kaur Sandhu\", \"ppo_on_form\": \"PPO/PB/2016/021590\", \"ppo_on_ppo\": \"PPO/PB/2016/021590\", \"nominee_name\": \"Manpreet Kaur Sandhu\", \"account_on_form\": \"11223300457\", \"account_on_passbook\": \"11223300457\", \"ifsc_on_form\": \"PUNB0112200\", \"ifsc_on_passbook\": \"PUNB0112200\", \"death_date_on_form\": \"08-08-2026\", \"death_date_on_certificate\": \"08-08-2026\"}",
+          "retries": 1
+        },
+        {
+          "block": "c1",
+          "title": "Match the fields",
+          "type": "check",
+          "start": 1797688900194,
+          "end": 1797688900194,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 4,
+    "file": "C10_bundle.png",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [
+        {
+          "id": "r01",
+          "label": "Read the bundle: deceased_name matches Read the bundle: pensioner_name",
+          "status": "pass",
+          "detail": "Read the bundle: deceased_name and Read the bundle: pensioner_name agree: Joseph Thomas."
+        },
+        {
+          "id": "r02",
+          "label": "Read the bundle: ppo_on_form matches Read the bundle: ppo_on_ppo",
+          "status": "pass",
+          "detail": "Read the bundle: ppo_on_form and Read the bundle: ppo_on_ppo agree: PPO/KL/2012/064821."
+        },
+        {
+          "id": "r03",
+          "label": "Read the bundle: claimant_name matches Read the bundle: nominee_name",
+          "status": "pass",
+          "detail": "Read the bundle: claimant_name and Read the bundle: nominee_name agree: Mary Joseph."
+        },
+        {
+          "id": "r04",
+          "label": "Read the bundle: account_on_form matches Read the bundle: account_on_passbook",
+          "status": "fail",
+          "detail": "Read the bundle: account_on_form is 40201000381 but Read the bundle: account_on_passbook is 40201000913."
+        },
+        {
+          "id": "r05",
+          "label": "Read the bundle: ifsc_on_form matches Read the bundle: ifsc_on_passbook",
+          "status": "pass",
+          "detail": "Read the bundle: ifsc_on_form and Read the bundle: ifsc_on_passbook agree: CNRB0004020."
+        },
+        {
+          "id": "r06",
+          "label": "Read the bundle: death_date_on_form matches Read the bundle: death_date_on_certificate",
+          "status": "pass",
+          "detail": "Read the bundle: death_date_on_form and Read the bundle: death_date_on_certificate agree: 27-07-2026."
+        }
+      ],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "reject",
+        "title": "Does not pass",
+        "summary": "1 of 6 checks failed: Read the bundle: account_on_form matches Read the bundle: account_on_passbook."
+      }
+    },
+    "facts": {
+      "e1": {
+        "claimant_name": "Mary Joseph",
+        "pensioner_name": "Joseph Thomas",
+        "deceased_name": "Joseph Thomas",
+        "ppo_on_form": "PPO/KL/2012/064821",
+        "ppo_on_ppo": "PPO/KL/2012/064821",
+        "nominee_name": "Mary Joseph",
+        "account_on_form": "40201000381",
+        "account_on_passbook": "40201000913",
+        "ifsc_on_form": "CNRB0004020",
+        "ifsc_on_passbook": "CNRB0004020",
+        "death_date_on_form": "27-07-2026",
+        "death_date_on_certificate": "27-07-2026"
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: C10_bundle.png",
+      "startedAt": 1797688896089,
+      "endedAt": 1797688900776,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "Claim bundle",
+          "type": "document",
+          "start": 1797688896089,
+          "end": 1797688897779,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "e1",
+          "title": "Read the bundle",
+          "type": "extract",
+          "start": 1797688897779,
+          "end": 1797688900776,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: claimant_name (text), pensioner_name (text), deceased_name (text), ppo_on_form (text), ppo_on_ppo (text), nominee_name (text), account_on_form (text), account_on_passbook (text), ifsc_on_form (text), ifsc_on_passbook (text), death_date_on_form (text), death_date_on_certificate (text). Use null for anything that is not on the page.",
+          "answer": "{\"claimant_name\": \"Mary Joseph\", \"pensioner_name\": \"Joseph Thomas\", \"deceased_name\": \"Joseph Thomas\", \"ppo_on_form\": \"PPO/KL/2012/064821\", \"ppo_on_ppo\": \"PPO/KL/2012/064821\", \"nominee_name\": \"Mary Joseph\", \"account_on_form\": \"40201000381\", \"account_on_passbook\": \"40201000913\", \"ifsc_on_form\": \"CNRB0004020\", \"ifsc_on_passbook\": \"CNRB0004020\", \"death_date_on_form\": \"27-07-2026\", \"death_date_on_certificate\": \"27-07-2026\"}",
+          "retries": 0
+        },
+        {
+          "block": "c1",
+          "title": "Match the fields",
+          "type": "check",
+          "start": 1797688900776,
+          "end": 1797688900776,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 5,
+    "file": "C11_bundle.png",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [
+        {
+          "id": "r01",
+          "label": "Read the bundle: deceased_name matches Read the bundle: pensioner_name",
+          "status": "pass",
+          "detail": "Read the bundle: deceased_name and Read the bundle: pensioner_name agree: Ramesh Kumar Verma."
+        },
+        {
+          "id": "r02",
+          "label": "Read the bundle: ppo_on_form matches Read the bundle: ppo_on_ppo",
+          "status": "pass",
+          "detail": "Read the bundle: ppo_on_form and Read the bundle: ppo_on_ppo agree: PPO/DL/2011/048213."
+        },
+        {
+          "id": "r03",
+          "label": "Read the bundle: claimant_name matches Read the bundle: nominee_name",
+          "status": "pass",
+          "detail": "Read the bundle: claimant_name and Read the bundle: nominee_name agree: Sunita Verma."
+        },
+        {
+          "id": "r04",
+          "label": "Read the bundle: account_on_form matches Read the bundle: account_on_passbook",
+          "status": "pass",
+          "detail": "Read the bundle: account_on_form and Read the bundle: account_on_passbook agree: 30112045567."
+        },
+        {
+          "id": "r05",
+          "label": "Read the bundle: ifsc_on_form matches Read the bundle: ifsc_on_passbook",
+          "status": "pass",
+          "detail": "Read the bundle: ifsc_on_form and Read the bundle: ifsc_on_passbook agree: SBIN0001234."
+        },
+        {
+          "id": "r06",
+          "label": "Read the bundle: death_date_on_form matches Read the bundle: death_date_on_certificate",
+          "status": "pass",
+          "detail": "Read the bundle: death_date_on_form and Read the bundle: death_date_on_certificate agree: 11-02-2010."
+        }
+      ],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "approve",
+        "title": "Passes every check",
+        "summary": "All 6 checks passed."
+      }
+    },
+    "facts": {
+      "e1": {
+        "claimant_name": "Sunita Verma",
+        "pensioner_name": "Ramesh Kumar Verma",
+        "deceased_name": "Ramesh Kumar Verma",
+        "ppo_on_form": "PPO/DL/2011/048213",
+        "ppo_on_ppo": "PPO/DL/2011/048213",
+        "nominee_name": "Sunita Verma",
+        "account_on_form": "30112045567",
+        "account_on_passbook": "30112045567",
+        "ifsc_on_form": "SBIN0001234",
+        "ifsc_on_passbook": "SBIN0001234",
+        "death_date_on_form": "11-02-2010",
+        "death_date_on_certificate": "11-02-2010"
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: C11_bundle.png",
+      "startedAt": 1797688900196,
+      "endedAt": 1797688904483,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "Claim bundle",
+          "type": "document",
+          "start": 1797688900197,
+          "end": 1797688901408,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "e1",
+          "title": "Read the bundle",
+          "type": "extract",
+          "start": 1797688901408,
+          "end": 1797688904482,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: claimant_name (text), pensioner_name (text), deceased_name (text), ppo_on_form (text), ppo_on_ppo (text), nominee_name (text), account_on_form (text), account_on_passbook (text), ifsc_on_form (text), ifsc_on_passbook (text), death_date_on_form (text), death_date_on_certificate (text). Use null for anything that is not on the page.",
+          "answer": "{\"claimant_name\": \"Sunita Verma\", \"pensioner_name\": \"Ramesh Kumar Verma\", \"deceased_name\": \"Ramesh Kumar Verma\", \"ppo_on_form\": \"PPO/DL/2011/048213\", \"ppo_on_ppo\": \"PPO/DL/2011/048213\", \"nominee_name\": \"Sunita Verma\", \"account_on_form\": \"30112045567\", \"account_on_passbook\": \"30112045567\", \"ifsc_on_form\": \"SBIN0001234\", \"ifsc_on_passbook\": \"SBIN0001234\", \"death_date_on_form\": \"11-02-2010\", \"death_date_on_certificate\": \"11-02-2010\"}",
+          "retries": 1
+        },
+        {
+          "block": "c1",
+          "title": "Match the fields",
+          "type": "check",
+          "start": 1797688904483,
+          "end": 1797688904483,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 6,
+    "file": "C12_bundle.png",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [
+        {
+          "id": "r01",
+          "label": "Read the bundle: deceased_name matches Read the bundle: pensioner_name",
+          "status": "pass",
+          "detail": "Read the bundle: deceased_name and Read the bundle: pensioner_name agree: Abdul Rahim Shaikh."
+        },
+        {
+          "id": "r02",
+          "label": "Read the bundle: ppo_on_form matches Read the bundle: ppo_on_ppo",
+          "status": "fail",
+          "detail": "Read the bundle: ppo_on_form is PPO/MH/2009/117048 but Read the bundle: ppo_on_ppo is PPO/MH/2009/117045."
+        },
+        {
+          "id": "r03",
+          "label": "Read the bundle: claimant_name matches Read the bundle: nominee_name",
+          "status": "pass",
+          "detail": "Read the bundle: claimant_name and Read the bundle: nominee_name agree: Nasreen Shaikh."
+        },
+        {
+          "id": "r04",
+          "label": "Read the bundle: account_on_form matches Read the bundle: account_on_passbook",
+          "status": "pass",
+          "detail": "Read the bundle: account_on_form and Read the bundle: account_on_passbook agree: 52100078812."
+        },
+        {
+          "id": "r05",
+          "label": "Read the bundle: ifsc_on_form matches Read the bundle: ifsc_on_passbook",
+          "status": "pass",
+          "detail": "Read the bundle: ifsc_on_form and Read the bundle: ifsc_on_passbook agree: BKID0005210."
+        },
+        {
+          "id": "r06",
+          "label": "Read the bundle: death_date_on_form matches Read the bundle: death_date_on_certificate",
+          "status": "pass",
+          "detail": "Read the bundle: death_date_on_form and Read the bundle: death_date_on_certificate agree: 02-11-2026."
+        }
+      ],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "reject",
+        "title": "Does not pass",
+        "summary": "1 of 6 checks failed: Read the bundle: ppo_on_form matches Read the bundle: ppo_on_ppo."
+      }
+    },
+    "facts": {
+      "e1": {
+        "claimant_name": "Nasreen Shaikh",
+        "pensioner_name": "Abdul Rahim Shaikh",
+        "deceased_name": "Abdul Rahim Shaikh",
+        "ppo_on_form": "PPO/MH/2009/117048",
+        "ppo_on_ppo": "PPO/MH/2009/117045",
+        "nominee_name": "Nasreen Shaikh",
+        "account_on_form": "52100078812",
+        "account_on_passbook": "52100078812",
+        "ifsc_on_form": "BKID0005210",
+        "ifsc_on_passbook": "BKID0005210",
+        "death_date_on_form": "02-11-2026",
+        "death_date_on_certificate": "02-11-2026"
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: C12_bundle.png",
+      "startedAt": 1797688900777,
+      "endedAt": 1797688905198,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "Claim bundle",
+          "type": "document",
+          "start": 1797688900777,
+          "end": 1797688902300,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "e1",
+          "title": "Read the bundle",
+          "type": "extract",
+          "start": 1797688902300,
+          "end": 1797688905198,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: claimant_name (text), pensioner_name (text), deceased_name (text), ppo_on_form (text), ppo_on_ppo (text), nominee_name (text), account_on_form (text), account_on_passbook (text), ifsc_on_form (text), ifsc_on_passbook (text), death_date_on_form (text), death_date_on_certificate (text). Use null for anything that is not on the page.",
+          "answer": "{\"claimant_name\": \"Nasreen Shaikh\", \"pensioner_name\": \"Abdul Rahim Shaikh\", \"deceased_name\": \"Abdul Rahim Shaikh\", \"ppo_on_form\": \"PPO/MH/2009/117048\", \"ppo_on_ppo\": \"PPO/MH/2009/117045\", \"nominee_name\": \"Nasreen Shaikh\", \"account_on_form\": \"52100078812\", \"account_on_passbook\": \"52100078812\", \"ifsc_on_form\": \"BKID0005210\", \"ifsc_on_passbook\": \"BKID0005210\", \"death_date_on_form\": \"02-11-2026\", \"death_date_on_certificate\": \"02-11-2026\"}",
+          "retries": 0
+        },
+        {
+          "block": "c1",
+          "title": "Match the fields",
+          "type": "check",
+          "start": 1797688905198,
+          "end": 1797688905198,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        }
+      ]
+    }
+  }
+]

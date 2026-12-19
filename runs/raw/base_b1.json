@@ -1,0 +1,158 @@
+[
+  {
+    "run": 1,
+    "file": "C01_bundle.pdf",
+    "status": "failed",
+    "error": "This chat has filled the model's context. Compact it to keep going.",
+    "decision": null,
+    "facts": {},
+    "skipped": [],
+    "log": {
+      "name": "Workflow: C01_bundle.pdf",
+      "startedAt": 1797688650431,
+      "endedAt": 1797688655070,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "Claim bundle",
+          "type": "document",
+          "start": 1797688650431,
+          "end": 1797688653101,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "e1",
+          "title": "Read the bundle",
+          "type": "extract",
+          "start": 1797688653101,
+          "end": 1797688655070,
+          "status": "error",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: claimant_name (text), pensioner_name (text), deceased_name (text), ppo_on_form (text), ppo_on_ppo (text), nominee_name (text), account_on_form (text), account_on_passbook (text), ifsc_on_form (text), ifsc_on_passbook (text), death_date_on_form (text), death_date_on_certificate (text). Use null for anything that is not on the page.",
+          "answer": "",
+          "retries": 2,
+          "error": "This chat has filled the model's context. Compact it to keep going."
+        }
+      ]
+    }
+  },
+  {
+    "run": 2,
+    "file": "C02_bundle.pdf",
+    "status": "failed",
+    "error": "This chat has filled the model's context. Compact it to keep going.",
+    "decision": null,
+    "facts": {},
+    "skipped": [],
+    "log": {
+      "name": "Workflow: C02_bundle.pdf",
+      "startedAt": 1797688650432,
+      "endedAt": 1797688655097,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "Claim bundle",
+          "type": "document",
+          "start": 1797688650432,
+          "end": 1797688653123,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "e1",
+          "title": "Read the bundle",
+          "type": "extract",
+          "start": 1797688653123,
+          "end": 1797688655097,
+          "status": "error",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: claimant_name (text), pensioner_name (text), deceased_name (text), ppo_on_form (text), ppo_on_ppo (text), nominee_name (text), account_on_form (text), account_on_passbook (text), ifsc_on_form (text), ifsc_on_passbook (text), death_date_on_form (text), death_date_on_certificate (text). Use null for anything that is not on the page.",
+          "answer": "",
+          "retries": 2,
+          "error": "This chat has filled the model's context. Compact it to keep going."
+        }
+      ]
+    }
+  },
+  {
+    "run": 3,
+    "file": "C03_bundle.pdf",
+    "status": "failed",
+    "error": "This chat has filled the model's context. Compact it to keep going.",
+    "decision": null,
+    "facts": {},
+    "skipped": [],
+    "log": {
+      "name": "Workflow: C03_bundle.pdf",
+      "startedAt": 1797688655070,
+      "endedAt": 1797688659265,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "Claim bundle",
+          "type": "document",
+          "start": 1797688655070,
+          "end": 1797688657050,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "e1",
+          "title": "Read the bundle",
+          "type": "extract",
+          "start": 1797688657050,
+          "end": 1797688659265,
+          "status": "error",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: claimant_name (text), pensioner_name (text), deceased_name (text), ppo_on_form (text), ppo_on_ppo (text), nominee_name (text), account_on_form (text), account_on_passbook (text), ifsc_on_form (text), ifsc_on_passbook (text), death_date_on_form (text), death_date_on_certificate (text). Use null for anything that is not on the page.",
+          "answer": "",
+          "retries": 2,
+          "error": "This chat has filled the model's context. Compact it to keep going."
+        }
+      ]
+    }
+  },
+  {
+    "run": 4,
+    "file": "C04_bundle.pdf",
+    "status": "failed",
+    "error": "This chat has filled the model's context. Compact it to keep going.",
+    "decision": null,
+    "facts": {},
+    "skipped": [],
+    "log": {
+      "name": "Workflow: C04_bundle.pdf",
+      "startedAt": 1797688655097,
+      "endedAt": 1797688659245,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "Claim bundle",
+          "type": "document",
+          "start": 1797688655097,
+          "end": 1797688657202,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "e1",
+          "title": "Read the bundle",
+          "type": "extract",
+          "start": 1797688657202,
+          "end": 1797688659245,
+          "status": "error",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: claimant_name (text), pensioner_name (text), deceased_name (text), ppo_on_form (text), ppo_on_ppo (text), nominee_name (text), account_on_form (text), account_on_passbook (text), ifsc_on_form (text), ifsc_on_passbook (text), death_date_on_form (text), death_date_on_certificate (text). Use null for anything that is not on the page.",
+          "answer": "",
+          "retries": 2,
+          "error": "This chat has filled the model's context. Compact it to keep going."
+        }
+      ]
+    }
+  }
+]
