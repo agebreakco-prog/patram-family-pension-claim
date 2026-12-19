@@ -1,0 +1,518 @@
+{
+  "id": "fampen1",
+  "name": "Family pension claim",
+  "blocks": [
+    {
+      "id": "d1",
+      "title": "Claim form",
+      "type": "document",
+      "expected": "Form 14, claim for family pension, filled in by the claimant",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": null,
+      "slot": "Claim form",
+      "batch": true,
+      "after": []
+    },
+    {
+      "id": "d2",
+      "title": "Death certificate",
+      "type": "document",
+      "expected": "death certificate of the pensioner",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": null,
+      "slot": "Death certificate",
+      "batch": true,
+      "after": [
+        "d1"
+      ]
+    },
+    {
+      "id": "d3",
+      "title": "Pension Payment Order",
+      "type": "document",
+      "expected": "Pension Payment Order (PPO) of the deceased pensioner",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": null,
+      "slot": "Pension Payment Order",
+      "batch": true,
+      "after": [
+        "d2"
+      ]
+    },
+    {
+      "id": "d4",
+      "title": "Bank passbook",
+      "type": "document",
+      "expected": "first page of the claimant's bank passbook",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": null,
+      "slot": "Bank passbook",
+      "batch": true,
+      "after": [
+        "d3"
+      ]
+    },
+    {
+      "id": "e1",
+      "title": "From the claim form",
+      "after": [
+        "d1"
+      ],
+      "type": "extract",
+      "doc": "d1",
+      "pages": {
+        "mode": "all",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "document_title",
+          "kind": "str",
+          "hint": "the title and the subtitle printed at the top of the page, joined with ' / '. Empty if the page is blank."
+        },
+        {
+          "key": "is_legible",
+          "kind": "bool",
+          "hint": "false if the page is too blurred, faded or damaged to read its values with confidence, true otherwise"
+        },
+        {
+          "key": "claimant_name",
+          "kind": "str",
+          "hint": "Name of claimant, as written Leave it empty if you cannot read it clearly; never guess."
+        },
+        {
+          "key": "relationship",
+          "kind": "str",
+          "hint": "Relationship to pensioner, one word such as Wife or Husband Leave it empty if you cannot read it clearly; never guess."
+        },
+        {
+          "key": "pensioner_name",
+          "kind": "str",
+          "hint": "Name of deceased pensioner Leave it empty if you cannot read it clearly; never guess."
+        },
+        {
+          "key": "ppo_number",
+          "kind": "code",
+          "hint": "PPO number exactly as written, with the slashes Leave it empty if you cannot read it clearly; never guess."
+        },
+        {
+          "key": "date_of_death",
+          "kind": "date",
+          "hint": "Date of death written on the form Leave it empty if you cannot read it clearly; never guess."
+        },
+        {
+          "key": "account_number",
+          "kind": "code",
+          "hint": "Claimant bank account no., digits only Leave it empty if you cannot read it clearly; never guess."
+        },
+        {
+          "key": "ifsc",
+          "kind": "code",
+          "hint": "IFSC, 11 characters Leave it empty if you cannot read it clearly; never guess."
+        }
+      ],
+      "when": null,
+      "onError": {
+        "mode": "stop",
+        "retries": 2
+      }
+    },
+    {
+      "id": "e2",
+      "title": "From the death certificate",
+      "after": [
+        "d2",
+        "e1"
+      ],
+      "type": "extract",
+      "doc": "d2",
+      "pages": {
+        "mode": "all",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "document_title",
+          "kind": "str",
+          "hint": "the title and the subtitle printed at the top of the page, joined with ' / '. Empty if the page is blank."
+        },
+        {
+          "key": "is_legible",
+          "kind": "bool",
+          "hint": "false if the page is too blurred, faded or damaged to read its values with confidence, true otherwise"
+        },
+        {
+          "key": "deceased_name",
+          "kind": "str",
+          "hint": "Name of deceased, in English Leave it empty if you cannot read it clearly; never guess."
+        },
+        {
+          "key": "date_of_death",
+          "kind": "date",
+          "hint": "Date of death Leave it empty if you cannot read it clearly; never guess."
+        },
+        {
+          "key": "registration_number",
+          "kind": "code",
+          "hint": "Registration no. Leave it empty if you cannot read it clearly; never guess."
+        }
+      ],
+      "when": null,
+      "onError": {
+        "mode": "stop",
+        "retries": 2
+      }
+    },
+    {
+      "id": "e3",
+      "title": "From the PPO",
+      "after": [
+        "d3",
+        "e2"
+      ],
+      "type": "extract",
+      "doc": "d3",
+      "pages": {
+        "mode": "all",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "document_title",
+          "kind": "str",
+          "hint": "the title and the subtitle printed at the top of the page, joined with ' / '. Empty if the page is blank."
+        },
+        {
+          "key": "is_legible",
+          "kind": "bool",
+          "hint": "false if the page is too blurred, faded or damaged to read its values with confidence, true otherwise"
+        },
+        {
+          "key": "ppo_number",
+          "kind": "code",
+          "hint": "PPO number exactly as printed, with the slashes Leave it empty if you cannot read it clearly; never guess."
+        },
+        {
+          "key": "pensioner_name",
+          "kind": "str",
+          "hint": "Name of pensioner Leave it empty if you cannot read it clearly; never guess."
+        },
+        {
+          "key": "retirement_date",
+          "kind": "date",
+          "hint": "Date of retirement Leave it empty if you cannot read it clearly; never guess."
+        },
+        {
+          "key": "nominee_name",
+          "kind": "str",
+          "hint": "Family pension nominee: the person's name Leave it empty if you cannot read it clearly; never guess."
+        },
+        {
+          "key": "nominee_relation",
+          "kind": "str",
+          "hint": "Relationship of nominee, one word such as Wife or Husband Leave it empty if you cannot read it clearly; never guess."
+        }
+      ],
+      "when": null,
+      "onError": {
+        "mode": "stop",
+        "retries": 2
+      }
+    },
+    {
+      "id": "e4",
+      "title": "From the passbook",
+      "after": [
+        "d4",
+        "e3"
+      ],
+      "type": "extract",
+      "doc": "d4",
+      "pages": {
+        "mode": "all",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "document_title",
+          "kind": "str",
+          "hint": "the title and the subtitle printed at the top of the page, joined with ' / '. Empty if the page is blank."
+        },
+        {
+          "key": "is_legible",
+          "kind": "bool",
+          "hint": "false if the page is too blurred, faded or damaged to read its values with confidence, true otherwise"
+        },
+        {
+          "key": "account_holder",
+          "kind": "str",
+          "hint": "Account holder name Leave it empty if you cannot read it clearly; never guess."
+        },
+        {
+          "key": "account_number",
+          "kind": "code",
+          "hint": "Account number, digits only Leave it empty if you cannot read it clearly; never guess."
+        },
+        {
+          "key": "ifsc",
+          "kind": "code",
+          "hint": "IFSC, 11 characters Leave it empty if you cannot read it clearly; never guess."
+        }
+      ],
+      "when": null,
+      "onError": {
+        "mode": "stop",
+        "retries": 2
+      }
+    },
+    {
+      "id": "c1",
+      "title": "Family pension checks",
+      "after": [
+        "e1",
+        "e2",
+        "e3",
+        "e4"
+      ],
+      "type": "check",
+      "rules": [
+        {
+          "id": "r01",
+          "field": "e1.document_title",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "label": "Claim form uploaded"
+        },
+        {
+          "id": "r02",
+          "field": "e1.document_title",
+          "op": "contains",
+          "value": "family pension",
+          "value2": "",
+          "other": "",
+          "severity": "fail"
+        },
+        {
+          "id": "r03",
+          "field": "e2.document_title",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "label": "Death certificate uploaded"
+        },
+        {
+          "id": "r04",
+          "field": "e2.document_title",
+          "op": "contains",
+          "value": "death certificate",
+          "value2": "",
+          "other": "",
+          "severity": "fail"
+        },
+        {
+          "id": "r05",
+          "field": "e3.document_title",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "label": "PPO uploaded"
+        },
+        {
+          "id": "r06",
+          "field": "e3.document_title",
+          "op": "contains",
+          "value": "pension payment order",
+          "value2": "",
+          "other": "",
+          "severity": "fail"
+        },
+        {
+          "id": "r07",
+          "field": "e4.document_title",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "label": "Passbook uploaded"
+        },
+        {
+          "id": "r08",
+          "field": "e4.document_title",
+          "op": "contains",
+          "value": "passbook",
+          "value2": "",
+          "other": "",
+          "severity": "fail"
+        },
+        {
+          "id": "r09",
+          "field": "e1.is_legible",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "r10",
+          "field": "e2.is_legible",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "r11",
+          "field": "e3.is_legible",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "r12",
+          "field": "e4.is_legible",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "r13",
+          "field": "e2.deceased_name",
+          "op": "name_match",
+          "value": "",
+          "value2": "",
+          "other": "e3.pensioner_name",
+          "severity": "flag"
+        },
+        {
+          "id": "r14",
+          "field": "e1.pensioner_name",
+          "op": "name_match",
+          "value": "",
+          "value2": "",
+          "other": "e3.pensioner_name",
+          "severity": "fail"
+        },
+        {
+          "id": "r15",
+          "field": "e1.ppo_number",
+          "op": "same_as",
+          "value": "",
+          "value2": "",
+          "other": "e3.ppo_number",
+          "severity": "fail"
+        },
+        {
+          "id": "r16",
+          "field": "e1.claimant_name",
+          "op": "name_match",
+          "value": "",
+          "value2": "",
+          "other": "e3.nominee_name",
+          "severity": "flag"
+        },
+        {
+          "id": "r17",
+          "field": "e1.relationship",
+          "op": "same_as",
+          "value": "",
+          "value2": "",
+          "other": "e3.nominee_relation",
+          "severity": "flag"
+        },
+        {
+          "id": "r18",
+          "field": "e1.claimant_name",
+          "op": "name_match",
+          "value": "",
+          "value2": "",
+          "other": "e4.account_holder",
+          "severity": "fail"
+        },
+        {
+          "id": "r19",
+          "field": "e1.account_number",
+          "op": "same_as",
+          "value": "",
+          "value2": "",
+          "other": "e4.account_number",
+          "severity": "fail"
+        },
+        {
+          "id": "r20",
+          "field": "e1.ifsc",
+          "op": "same_as",
+          "value": "",
+          "value2": "",
+          "other": "e4.ifsc",
+          "severity": "fail"
+        },
+        {
+          "id": "r21",
+          "field": "e4.ifsc",
+          "op": "valid",
+          "value": "ifsc",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "r22",
+          "field": "e1.date_of_death",
+          "op": "same_as",
+          "value": "",
+          "value2": "",
+          "other": "e2.date_of_death",
+          "severity": "fail"
+        },
+        {
+          "id": "r23",
+          "field": "e2.date_of_death",
+          "op": "after",
+          "value": "",
+          "value2": "",
+          "other": "e3.retirement_date",
+          "severity": "flag"
+        },
+        {
+          "id": "r24",
+          "field": "e2.date_of_death",
+          "op": "before",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        }
+      ],
+      "when": null
+    }
+  ],
+  "version": 2,
+  "real": [
+    "Fetch the PPO and the e-PPO record from the CPAO / bank CPPC system instead of a scanned copy",
+    "Verify the death certificate number on the state CRS (Civil Registration System) portal",
+    "Validate the claimant's account with a penny-drop / account-validation call before the first credit",
+    "Stop the deceased pensioner's pension and recover any credits made after the date of death"
+  ]
+}

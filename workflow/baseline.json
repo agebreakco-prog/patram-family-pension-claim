@@ -1,0 +1,166 @@
+{
+  "id": "fampenb",
+  "name": "Family pension claim - naive baseline",
+  "blocks": [
+    {
+      "id": "d1",
+      "title": "Claim bundle",
+      "type": "document",
+      "expected": "family pension claim papers",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": null,
+      "slot": "Claim bundle",
+      "batch": true,
+      "after": []
+    },
+    {
+      "id": "e1",
+      "title": "Read the bundle",
+      "after": [
+        "d1"
+      ],
+      "type": "extract",
+      "doc": "d1",
+      "pages": {
+        "mode": "all",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "claimant_name",
+          "kind": "str",
+          "hint": ""
+        },
+        {
+          "key": "pensioner_name",
+          "kind": "str",
+          "hint": ""
+        },
+        {
+          "key": "deceased_name",
+          "kind": "str",
+          "hint": ""
+        },
+        {
+          "key": "ppo_on_form",
+          "kind": "str",
+          "hint": ""
+        },
+        {
+          "key": "ppo_on_ppo",
+          "kind": "str",
+          "hint": ""
+        },
+        {
+          "key": "nominee_name",
+          "kind": "str",
+          "hint": ""
+        },
+        {
+          "key": "account_on_form",
+          "kind": "str",
+          "hint": ""
+        },
+        {
+          "key": "account_on_passbook",
+          "kind": "str",
+          "hint": ""
+        },
+        {
+          "key": "ifsc_on_form",
+          "kind": "str",
+          "hint": ""
+        },
+        {
+          "key": "ifsc_on_passbook",
+          "kind": "str",
+          "hint": ""
+        },
+        {
+          "key": "death_date_on_form",
+          "kind": "str",
+          "hint": ""
+        },
+        {
+          "key": "death_date_on_certificate",
+          "kind": "str",
+          "hint": ""
+        }
+      ],
+      "when": null,
+      "onError": {
+        "mode": "stop",
+        "retries": 2
+      }
+    },
+    {
+      "id": "c1",
+      "title": "Match the fields",
+      "after": [
+        "e1"
+      ],
+      "type": "check",
+      "rules": [
+        {
+          "id": "r01",
+          "field": "e1.deceased_name",
+          "op": "same_as",
+          "value": "",
+          "value2": "",
+          "other": "e1.pensioner_name",
+          "severity": "fail"
+        },
+        {
+          "id": "r02",
+          "field": "e1.ppo_on_form",
+          "op": "same_as",
+          "value": "",
+          "value2": "",
+          "other": "e1.ppo_on_ppo",
+          "severity": "fail"
+        },
+        {
+          "id": "r03",
+          "field": "e1.claimant_name",
+          "op": "same_as",
+          "value": "",
+          "value2": "",
+          "other": "e1.nominee_name",
+          "severity": "fail"
+        },
+        {
+          "id": "r04",
+          "field": "e1.account_on_form",
+          "op": "same_as",
+          "value": "",
+          "value2": "",
+          "other": "e1.account_on_passbook",
+          "severity": "fail"
+        },
+        {
+          "id": "r05",
+          "field": "e1.ifsc_on_form",
+          "op": "same_as",
+          "value": "",
+          "value2": "",
+          "other": "e1.ifsc_on_passbook",
+          "severity": "fail"
+        },
+        {
+          "id": "r06",
+          "field": "e1.death_date_on_form",
+          "op": "same_as",
+          "value": "",
+          "value2": "",
+          "other": "e1.death_date_on_certificate",
+          "severity": "fail"
+        }
+      ],
+      "when": null
+    }
+  ],
+  "version": 2,
+  "real": []
+}
