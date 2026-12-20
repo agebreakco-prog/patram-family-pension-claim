@@ -44,14 +44,14 @@ A second workflow (`workflow/deep-read.json`: 3 Extract with tables, 2 Chat, 9 r
 
 | Patram skill | Test | Result |
 |---|---|---|
-| Indic page, transliteration | D02 certificate only in Hindi: name read as printed (Devanagari) and romanised | name right, matched the English PPO; year in Devanagari digits misread (२०२६ -> 2024) |
+| Indic page, transliteration | D02 certificate only in Hindi: name read as printed (Devanagari) and romanised | name right, matched the English PPO; year's Devanagari ६ misread (२०२६ -> 2024, re-run 2025) |
 | Handwriting, bad scans | D04 handwritten, skewed, faded; D03 tilted phone photo with shadow | every field right |
 | Element parsing (tables) | PPO family table: nominee = the row marked *Yes* (row 2 on D04); passbook transaction table | 66/66 cells; rows add up to the printed total 4/4 |
 | Field-level abstention | smudged registration no.; cause of death (never printed) | 5/5 left empty, rest of the page read |
 | OCR 3.0 prompt | "only the family table, as JSON, leave out dates of birth" | 4/4 clean JSON, birth dates hidden |
 | Chat with earlier findings | "which pension credits are dated after the death?" | 0/4, so Chat stays out of the decision; a Check rule compares the dates |
 
-Fields 50/51, decisions 3/4: D03's Rs 48,000 paid after death was caught, D04's non-nominee account held, D02 held (safe) because of the misread year. **Way around it:** Parse with an OCR 3.0 instruction (*copy every number exactly as printed, including Devanagari digits*) returned all 7 Hindi fields exactly (०२-११-२०२६); a 10-character digit map in code gives 02-11-2026 and D02 then passes (recomputed offline). Rule: Patram transcribes, code converts and compares. Cost: 180 credits.
+Fields 50/51, decisions 3/4: D03's Rs 48,000 paid after death was caught, D04's non-nominee account held, D02 held (safe) because of the misread year. **Fix inside the workflow:** Extract copies the date as printed and Check-block formulas (`mid`/`in`/`if`) convert ०-९ to numbers in code, shape- and range-checked. Re-run on D02: conversion right end to end, but Extract copied ६ as ५ (2025), so still held. Parse with an OCR 3.0 instruction (*copy every number exactly as printed*) reads ०२-११-२०२६, and D02 then passes. Rule: Patram transcribes, code converts; ६ needs a second read. Cost: 225 credits.
 
 ## Failures and limits
 
@@ -62,4 +62,4 @@ Fields 50/51, decisions 3/4: D03's Rs 48,000 paid after death was caught, D04's 
 
 ## Next steps
 
-Hold only when a *needed* field is empty and treat `is_legible` as a soft signal (the ablation shows this fixes S01 with no new miss on our set; kept in the submitted workflow as a safety net for messier real scans until tested on them); transcribe-then-convert for Indic digits inside the workflow; more regional-language certificates and real phone photos; add a Review block with maker-checker for the human-review branch; connect the outside checks (e-PPO, CRS, penny-drop) once APIs are available.
+Hold only when a *needed* field is empty and treat `is_legible` as a soft signal (the ablation shows this fixes S01 with no new miss on our set; kept in the submitted workflow as a safety net for messier real scans until tested on them); feed an instructed Parse read of Indic dates into the Check block (conversion is already in code); more regional-language certificates and real phone photos; add a Review block with maker-checker for the human-review branch; connect the outside checks (e-PPO, CRS, penny-drop) once APIs are available.
