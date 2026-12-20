@@ -150,8 +150,67 @@ def baseline():
     return {"id": "fampenb", "name": "Family pension claim - naive baseline", "blocks": blocks, "version": 2, "real": []}
 
 
+def deep():
+    """Deep-read companion workflow (D01-D04): bilingual transliteration, table parsing, field-level abstention,
+    cross-document reasoning in Chat (with what earlier blocks found) and an OCR 3.0 style prompt (which part, format, what to hide)."""
+    blocks = [
+        doc("d1", "Death certificate", "death certificate of the pensioner (may be in Hindi)", []),
+        doc("d2", "Pension Payment Order", "Pension Payment Order (PPO) with the family details table", ["d1"]),
+        doc("d3", "Passbook statement", "passbook page with the list of transactions", ["d2"]),
+        extract("e1", "Death certificate, any script", "d1", [
+            f("document_title_english", "str", "the page title, translated into English if it is printed in Hindi. Empty if the page is blank."),
+            f("name_as_printed", "str", "Name of the deceased exactly as printed, in the script printed (Devanagari or Latin)" + ABSTAIN),
+            f("deceased_name_english", "str", "Name of the deceased in Latin letters; if it is printed only in Devanagari, transliterate it (e.g. \u0930\u092e\u0947\u0936 -> Ramesh)" + ABSTAIN),
+            f("date_of_death", "date", "Date of death as DD-MM-YYYY; convert Devanagari digits to 0-9" + ABSTAIN),
+            f("registration_number", "code", "Registration number exactly as printed; empty if any part is covered or smudged" + ABSTAIN),
+            f("cause_of_death", "str", "Cause of death, only if it is printed on this page; otherwise empty" + ABSTAIN),
+        ]),
+        dict(extract("e2", "PPO family table", "d2", prev="e1", fields=[
+            f("ppo_number", "code", "PPO number exactly as printed, with the slashes" + ABSTAIN),
+            f("pensioner_name", "str", "Name of pensioner" + ABSTAIN),
+            f("retirement_date", "date", "Date of retirement" + ABSTAIN),
+            f("nominee_name", "str", "From the family details table: the name in the row whose 'Family pension nominee' column says Yes (not simply the first row)" + ABSTAIN),
+            f("nominee_relation", "str", "Relationship in that same row" + ABSTAIN),
+        ]), tables=[{"key": "family", "hint": "Part III family details table, one item per row",
+                     "columns": [f("name", "str", ""), f("relationship", "str", ""), f("date_of_birth", "date", ""),
+                                 f("nominee", "str", "Yes or No, as printed"), f("remarks", "str", "empty if blank")]}]),
+        dict(extract("e3", "Statement table", "d3", prev="e2", fields=[
+            f("account_holder", "str", "Account holder name" + ABSTAIN),
+            f("account_number", "code", "Account number, digits only" + ABSTAIN),
+            f("total_pension_credited", "money", "the 'Total pension credited on this page' amount printed below the table" + ABSTAIN),
+            f("last_pension_credit_date", "date", "date of the last row whose description starts with PENSION" + ABSTAIN),
+        ]), tables=[{"key": "pension_credits", "hint": "only the rows whose description starts with PENSION",
+                     "columns": [f("date", "date", ""), f("amount", "money", "the Credit column")]}]),
+        {"id": "q1", "type": "ask", "title": "Pension paid after death?", "doc": "d3", "pages": {"mode": "first", "list": ""},
+         "prompt": ("The date of death is the date_of_death value in 'What has been found so far' above (written DD/MM/YYYY). "
+                    "Look at the rows on this page whose description starts with PENSION. Write the date of every such row that is "
+                    "later than the date of death, then add up their credit amounts. Reply on one line: AFTER DEATH: <dates, or none> "
+                    "| TOTAL: <rupees, 0 if none>. Only if date_of_death above is null, reply CANNOT TELL."),
+         "useEarlier": True, "when": None, "after": ["e3"], "onError": {"mode": "stop", "retries": 2}},
+        {"id": "q2", "type": "ask", "title": "Family table, masked (OCR 3.0 prompt)", "doc": "d2", "pages": {"mode": "first", "list": ""},
+         "prompt": ("Read only the family details table (Part III). Return it as a JSON array of objects with keys name, "
+                    "relationship, nominee. Leave out the dates of birth and everything outside the table. Do not add any other text."),
+         "useEarlier": False, "when": None, "after": ["q1"], "onError": {"mode": "stop", "retries": 2}},
+    ]
+    _n[0] = 0
+    rules = [
+        rule("e1.document_title_english", "contains", "fail", value="death certificate"),
+        rule("e1.deceased_name_english", "name_match", "flag", other="e2.pensioner_name"),
+        rule("e1.date_of_death", "present", "flag"),
+        rule("e1.date_of_death", "after", "flag", other="e2.retirement_date"),
+        rule("e1.date_of_death", "before", "flag"),
+        rule("e2.nominee_name", "present", "flag"),
+        rule("e3.account_holder", "name_match", "flag", other="e2.nominee_name", label="Account holder is the PPO nominee"),
+        rule("e3.last_pension_credit_date", "before", "flag", other="e1.date_of_death", label="No pension credited after death"),
+        rule("e3.pension_credits[*].amount", "sum_of", "flag", other="e3.total_pension_credited", label="Table read adds up to the printed total"),
+    ]
+    blocks.append({"id": "c1", "title": "Deep-read checks", "after": ["e1", "e2", "e3", "q2"], "type": "check", "rules": rules, "when": None})
+    return {"id": "fampendeep", "name": "Family pension - deep read", "blocks": blocks, "version": 2,
+            "real": ["Recover pension credited after the date of death from the account before the family pension starts"]}
+
+
 if __name__ == "__main__":
-    for name, wf in [("family-pension.json", full()), ("baseline.json", baseline())]:
+    for name, wf in [("family-pension.json", full()), ("baseline.json", baseline()), ("deep-read.json", deep())]:
         with open(os.path.join(HERE, name), "w") as fh:
             json.dump(wf, fh, indent=2, ensure_ascii=False)
         print(name, len(wf["blocks"]), "blocks")

@@ -1,0 +1,379 @@
+{
+  "id": "fampendeep",
+  "name": "Family pension - deep read",
+  "blocks": [
+    {
+      "id": "d1",
+      "title": "Death certificate",
+      "type": "document",
+      "expected": "death certificate of the pensioner (may be in Hindi)",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": null,
+      "slot": "Death certificate",
+      "batch": true,
+      "after": []
+    },
+    {
+      "id": "d2",
+      "title": "Pension Payment Order",
+      "type": "document",
+      "expected": "Pension Payment Order (PPO) with the family details table",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": null,
+      "slot": "Pension Payment Order",
+      "batch": true,
+      "after": [
+        "d1"
+      ]
+    },
+    {
+      "id": "d3",
+      "title": "Passbook statement",
+      "type": "document",
+      "expected": "passbook page with the list of transactions",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": null,
+      "slot": "Passbook statement",
+      "batch": true,
+      "after": [
+        "d2"
+      ]
+    },
+    {
+      "id": "e1",
+      "title": "Death certificate, any script",
+      "after": [
+        "d1"
+      ],
+      "type": "extract",
+      "doc": "d1",
+      "pages": {
+        "mode": "all",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "document_title_english",
+          "kind": "str",
+          "hint": "the page title, translated into English if it is printed in Hindi. Empty if the page is blank."
+        },
+        {
+          "key": "name_as_printed",
+          "kind": "str",
+          "hint": "Name of the deceased exactly as printed, in the script printed (Devanagari or Latin) Leave it empty if you cannot read it clearly; never guess."
+        },
+        {
+          "key": "deceased_name_english",
+          "kind": "str",
+          "hint": "Name of the deceased in Latin letters; if it is printed only in Devanagari, transliterate it (e.g. रमेश -> Ramesh) Leave it empty if you cannot read it clearly; never guess."
+        },
+        {
+          "key": "date_of_death",
+          "kind": "date",
+          "hint": "Date of death as DD-MM-YYYY; convert Devanagari digits to 0-9 Leave it empty if you cannot read it clearly; never guess."
+        },
+        {
+          "key": "registration_number",
+          "kind": "code",
+          "hint": "Registration number exactly as printed; empty if any part is covered or smudged Leave it empty if you cannot read it clearly; never guess."
+        },
+        {
+          "key": "cause_of_death",
+          "kind": "str",
+          "hint": "Cause of death, only if it is printed on this page; otherwise empty Leave it empty if you cannot read it clearly; never guess."
+        }
+      ],
+      "when": null,
+      "onError": {
+        "mode": "stop",
+        "retries": 2
+      }
+    },
+    {
+      "id": "e2",
+      "title": "PPO family table",
+      "after": [
+        "d2",
+        "e1"
+      ],
+      "type": "extract",
+      "doc": "d2",
+      "pages": {
+        "mode": "all",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "ppo_number",
+          "kind": "code",
+          "hint": "PPO number exactly as printed, with the slashes Leave it empty if you cannot read it clearly; never guess."
+        },
+        {
+          "key": "pensioner_name",
+          "kind": "str",
+          "hint": "Name of pensioner Leave it empty if you cannot read it clearly; never guess."
+        },
+        {
+          "key": "retirement_date",
+          "kind": "date",
+          "hint": "Date of retirement Leave it empty if you cannot read it clearly; never guess."
+        },
+        {
+          "key": "nominee_name",
+          "kind": "str",
+          "hint": "From the family details table: the name in the row whose 'Family pension nominee' column says Yes (not simply the first row) Leave it empty if you cannot read it clearly; never guess."
+        },
+        {
+          "key": "nominee_relation",
+          "kind": "str",
+          "hint": "Relationship in that same row Leave it empty if you cannot read it clearly; never guess."
+        }
+      ],
+      "when": null,
+      "onError": {
+        "mode": "stop",
+        "retries": 2
+      },
+      "tables": [
+        {
+          "key": "family",
+          "hint": "Part III family details table, one item per row",
+          "columns": [
+            {
+              "key": "name",
+              "kind": "str",
+              "hint": ""
+            },
+            {
+              "key": "relationship",
+              "kind": "str",
+              "hint": ""
+            },
+            {
+              "key": "date_of_birth",
+              "kind": "date",
+              "hint": ""
+            },
+            {
+              "key": "nominee",
+              "kind": "str",
+              "hint": "Yes or No, as printed"
+            },
+            {
+              "key": "remarks",
+              "kind": "str",
+              "hint": "empty if blank"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e3",
+      "title": "Statement table",
+      "after": [
+        "d3",
+        "e2"
+      ],
+      "type": "extract",
+      "doc": "d3",
+      "pages": {
+        "mode": "all",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "account_holder",
+          "kind": "str",
+          "hint": "Account holder name Leave it empty if you cannot read it clearly; never guess."
+        },
+        {
+          "key": "account_number",
+          "kind": "code",
+          "hint": "Account number, digits only Leave it empty if you cannot read it clearly; never guess."
+        },
+        {
+          "key": "total_pension_credited",
+          "kind": "money",
+          "hint": "the 'Total pension credited on this page' amount printed below the table Leave it empty if you cannot read it clearly; never guess."
+        },
+        {
+          "key": "last_pension_credit_date",
+          "kind": "date",
+          "hint": "date of the last row whose description starts with PENSION Leave it empty if you cannot read it clearly; never guess."
+        }
+      ],
+      "when": null,
+      "onError": {
+        "mode": "stop",
+        "retries": 2
+      },
+      "tables": [
+        {
+          "key": "pension_credits",
+          "hint": "only the rows whose description starts with PENSION",
+          "columns": [
+            {
+              "key": "date",
+              "kind": "date",
+              "hint": ""
+            },
+            {
+              "key": "amount",
+              "kind": "money",
+              "hint": "the Credit column"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q1",
+      "type": "ask",
+      "title": "Pension paid after death?",
+      "doc": "d3",
+      "pages": {
+        "mode": "first",
+        "list": ""
+      },
+      "prompt": "The date of death is the date_of_death value in 'What has been found so far' above (written DD/MM/YYYY). Look at the rows on this page whose description starts with PENSION. Write the date of every such row that is later than the date of death, then add up their credit amounts. Reply on one line: AFTER DEATH: <dates, or none> | TOTAL: <rupees, 0 if none>. Only if date_of_death above is null, reply CANNOT TELL.",
+      "useEarlier": true,
+      "when": null,
+      "after": [
+        "e3"
+      ],
+      "onError": {
+        "mode": "stop",
+        "retries": 2
+      }
+    },
+    {
+      "id": "q2",
+      "type": "ask",
+      "title": "Family table, masked (OCR 3.0 prompt)",
+      "doc": "d2",
+      "pages": {
+        "mode": "first",
+        "list": ""
+      },
+      "prompt": "Read only the family details table (Part III). Return it as a JSON array of objects with keys name, relationship, nominee. Leave out the dates of birth and everything outside the table. Do not add any other text.",
+      "useEarlier": false,
+      "when": null,
+      "after": [
+        "q1"
+      ],
+      "onError": {
+        "mode": "stop",
+        "retries": 2
+      }
+    },
+    {
+      "id": "c1",
+      "title": "Deep-read checks",
+      "after": [
+        "e1",
+        "e2",
+        "e3",
+        "q2"
+      ],
+      "type": "check",
+      "rules": [
+        {
+          "id": "r01",
+          "field": "e1.document_title_english",
+          "op": "contains",
+          "value": "death certificate",
+          "value2": "",
+          "other": "",
+          "severity": "fail"
+        },
+        {
+          "id": "r02",
+          "field": "e1.deceased_name_english",
+          "op": "name_match",
+          "value": "",
+          "value2": "",
+          "other": "e2.pensioner_name",
+          "severity": "flag"
+        },
+        {
+          "id": "r03",
+          "field": "e1.date_of_death",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "r04",
+          "field": "e1.date_of_death",
+          "op": "after",
+          "value": "",
+          "value2": "",
+          "other": "e2.retirement_date",
+          "severity": "flag"
+        },
+        {
+          "id": "r05",
+          "field": "e1.date_of_death",
+          "op": "before",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "r06",
+          "field": "e2.nominee_name",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "r07",
+          "field": "e3.account_holder",
+          "op": "name_match",
+          "value": "",
+          "value2": "",
+          "other": "e2.nominee_name",
+          "severity": "flag",
+          "label": "Account holder is the PPO nominee"
+        },
+        {
+          "id": "r08",
+          "field": "e3.last_pension_credit_date",
+          "op": "before",
+          "value": "",
+          "value2": "",
+          "other": "e1.date_of_death",
+          "severity": "flag",
+          "label": "No pension credited after death"
+        },
+        {
+          "id": "r09",
+          "field": "e3.pension_credits[*].amount",
+          "op": "sum_of",
+          "value": "",
+          "value2": "",
+          "other": "e3.total_pension_credited",
+          "severity": "flag",
+          "label": "Table read adds up to the printed total"
+        }
+      ],
+      "when": null
+    }
+  ],
+  "version": 2,
+  "real": [
+    "Recover pension credited after the date of death from the account before the family pension starts"
+  ]
+}
