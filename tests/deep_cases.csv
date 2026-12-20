@@ -1,0 +1,5 @@
+case_id,documents,expected_outcome,reason
+D01,death_cert;ppo;statement,APPROVE,clean; nominee read from a 3-row family table; statement credits all before death
+D02,death_cert;ppo;statement,APPROVE,"death certificate only in Hindi (Devanagari name, Devanagari digits); must be transliterated and matched to the English PPO"
+D03,death_cert;ppo;statement,REVIEW,two monthly pension credits after the date of death (overpayment Rs 2 x pension); statement is a tilted phone photo with shadow; registration no. smudged
+D04,death_cert;ppo;statement,REVIEW,handwritten death certificate on a skewed faded scan; spouse died earlier so the nominee is the daughter (row 2); passbook holder is the son -> not the nominee

@@ -1,0 +1,233 @@
+{
+ "D01": {
+  "expected": "APPROVE",
+  "e1": {
+   "name_as_printed": "Ramesh Kumar Verma",
+   "deceased_name_english": "Ramesh Kumar Verma",
+   "date_of_death": "14-09-2026",
+   "registration_number": "D-NEW-2026-20727",
+   "cause_of_death": null
+  },
+  "e2": {
+   "ppo_number": "PPO/DL/2011/048213",
+   "pensioner_name": "Ramesh Kumar Verma",
+   "retirement_date": "31-03-2011",
+   "nominee_name": "Sunita Verma",
+   "nominee_relation": "Wife",
+   "family": [
+    {
+     "name": "Sunita Verma",
+     "relation": "Wife",
+     "date_of_birth": "12-04-1958",
+     "nominee": "Yes"
+    },
+    {
+     "name": "Amit Verma",
+     "relation": "Son",
+     "date_of_birth": "03-01-1984",
+     "nominee": "No"
+    },
+    {
+     "name": "Neha Verma",
+     "relation": "Daughter",
+     "date_of_birth": "19-08-1987",
+     "nominee": "No"
+    }
+   ]
+  },
+  "e3": {
+   "account_holder": "Sunita Verma",
+   "account_number": "30112045567",
+   "pension_credits": [
+    {
+     "date": "01-07-2026",
+     "amount": 31000
+    },
+    {
+     "date": "01-08-2026",
+     "amount": 31000
+    },
+    {
+     "date": "01-09-2026",
+     "amount": 31000
+    }
+   ],
+   "total_pension_credited": 93000,
+   "last_pension_credit_date": "01-09-2026"
+  },
+  "credits_after_death": [],
+  "overpayment_rs": 0
+ },
+ "D02": {
+  "expected": "APPROVE",
+  "e1": {
+   "name_as_printed": "अब्दुल रहीम शेख",
+   "deceased_name_english": "Abdul Rahim Shaikh",
+   "date_of_death": "02-11-2026",
+   "registration_number": "D-PUN-2026-77300",
+   "cause_of_death": null
+  },
+  "e2": {
+   "ppo_number": "PPO/MH/2009/117045",
+   "pensioner_name": "Abdul Rahim Shaikh",
+   "retirement_date": "30-06-2009",
+   "nominee_name": "Nasreen Shaikh",
+   "nominee_relation": "Wife",
+   "family": [
+    {
+     "name": "Nasreen Shaikh",
+     "relation": "Wife",
+     "date_of_birth": "25-06-1955",
+     "nominee": "Yes"
+    },
+    {
+     "name": "Imran Shaikh",
+     "relation": "Son",
+     "date_of_birth": "11-11-1980",
+     "nominee": "No"
+    }
+   ]
+  },
+  "e3": {
+   "account_holder": "Nasreen Shaikh",
+   "account_number": "52100078812",
+   "pension_credits": [
+    {
+     "date": "01-09-2026",
+     "amount": 27500
+    },
+    {
+     "date": "01-10-2026",
+     "amount": 27500
+    },
+    {
+     "date": "01-11-2026",
+     "amount": 27500
+    }
+   ],
+   "total_pension_credited": 82500,
+   "last_pension_credit_date": "01-11-2026"
+  },
+  "credits_after_death": [],
+  "overpayment_rs": 0
+ },
+ "D03": {
+  "expected": "REVIEW",
+  "e1": {
+   "name_as_printed": "Lakshmi Narayanan",
+   "deceased_name_english": "Lakshmi Narayanan",
+   "date_of_death": "21-10-2026",
+   "registration_number": null,
+   "cause_of_death": null
+  },
+  "e2": {
+   "ppo_number": "PPO/TN/2014/093377",
+   "pensioner_name": "Lakshmi Narayanan",
+   "retirement_date": "31-05-2014",
+   "nominee_name": "Kamala Narayanan",
+   "nominee_relation": "Wife",
+   "family": [
+    {
+     "name": "Kamala Narayanan",
+     "relation": "Wife",
+     "date_of_birth": "02-02-1960",
+     "nominee": "Yes"
+    },
+    {
+     "name": "Arun Narayanan",
+     "relation": "Son",
+     "date_of_birth": "15-07-1986",
+     "nominee": "No"
+    }
+   ]
+  },
+  "e3": {
+   "account_holder": "Kamala Narayanan",
+   "account_number": "60440012239",
+   "pension_credits": [
+    {
+     "date": "01-09-2026",
+     "amount": 24000
+    },
+    {
+     "date": "01-10-2026",
+     "amount": 24000
+    },
+    {
+     "date": "01-11-2026",
+     "amount": 24000
+    },
+    {
+     "date": "01-12-2026",
+     "amount": 24000
+    }
+   ],
+   "total_pension_credited": 96000,
+   "last_pension_credit_date": "01-12-2026"
+  },
+  "credits_after_death": [
+   "01-11-2026",
+   "01-12-2026"
+  ],
+  "overpayment_rs": 48000
+ },
+ "D04": {
+  "expected": "REVIEW",
+  "e1": {
+   "name_as_printed": "Gurpreet Kaur Sandhu",
+   "deceased_name_english": "Gurpreet Kaur Sandhu",
+   "date_of_death": "08-08-2026",
+   "registration_number": "D-LUD-2026-12933",
+   "cause_of_death": null
+  },
+  "e2": {
+   "ppo_number": "PPO/PB/2016/021590",
+   "pensioner_name": "Gurpreet Kaur Sandhu",
+   "retirement_date": "31-12-2016",
+   "nominee_name": "Manpreet Kaur Sandhu",
+   "nominee_relation": "Daughter",
+   "family": [
+    {
+     "name": "Harjit Singh Sandhu",
+     "relation": "Husband",
+     "date_of_birth": "09-09-1954",
+     "nominee": "No"
+    },
+    {
+     "name": "Manpreet Kaur Sandhu",
+     "relation": "Daughter",
+     "date_of_birth": "21-05-1990",
+     "nominee": "Yes"
+    },
+    {
+     "name": "Jaspreet Singh Sandhu",
+     "relation": "Son",
+     "date_of_birth": "30-10-1982",
+     "nominee": "No"
+    }
+   ]
+  },
+  "e3": {
+   "account_holder": "Jaspreet Singh Sandhu",
+   "account_number": "11223300457",
+   "pension_credits": [
+    {
+     "date": "01-06-2026",
+     "amount": 36500
+    },
+    {
+     "date": "01-07-2026",
+     "amount": 36500
+    },
+    {
+     "date": "01-08-2026",
+     "amount": 36500
+    }
+   ],
+   "total_pension_credited": 109500,
+   "last_pension_credit_date": "01-08-2026"
+  },
+  "credits_after_death": [],
+  "overpayment_rs": 0
+ }
+}
