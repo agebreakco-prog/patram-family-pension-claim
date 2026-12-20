@@ -44,21 +44,49 @@ def answer(r, block):
     return ""
 
 
+DEV = str.maketrans("\u0966\u0967\u0968\u0969\u096a\u096b\u096c\u096d\u096e\u096f", "0123456789")
+
+
 def parse_note():
-    p = os.path.join(ROOT, "runs", "raw", "parse_D02_ocr3.json")
-    if not os.path.exists(p):
-        return "(no Parse run recorded)"
-    d = json.load(open(p, encoding="utf-8"))
-    flds = d["output_as_written"]["pages"][0]["content"]["fields"]
-    dod = flds.get("मृत्यु की तिथि", "")
-    conv = dod.translate(str.maketrans("०१२३४५६७८९", "0123456789"))
+    """the digit fix: what the workflow now does, the real Playground run of it on D02, and the Parse read for comparison"""
     want = TRUTH["D02"]["e1"]["date_of_death"]
-    return (f"D02 through the **Parse** solution with an OCR 3.0 instruction (*keep Hindi in Devanagari ... copy every number exactly as printed*, JSON): "
-            f"all 7 fields came back exactly as printed, date of death `{dod}`. A 10-character digit map in code turns it into `{conv}` "
-            f"({'matches' if conv == want else 'does NOT match'} the truth `{want}`). With that value the D02 rules all pass "
-            f"(last pension credit 01-11-2026 is before 02-11-2026), so D02 would be APPROVE: 4/4. This last step is recomputed offline from the "
-            f"recorded Parse output, not a new Playground run; the Playground Check block has no digit-conversion operator, so the submitted "
-            f"deep-read workflow keeps the safe behaviour (hold for a person).")
+    out = []
+    fix = os.path.join(ROOT, "runs", "raw", "deep_fix_D02.json")
+    if os.path.exists(fix):
+        r = json.load(open(fix, encoding="utf-8"))[0]
+        e1, c1 = r["facts"]["e1"], r["facts"].get("c1", {})
+        printed = e1.get("date_of_death_as_printed") or ""
+        conv = {x["label"]: x for x in r["decision"]["rules"]}
+        got = OUT.get(r["decision"]["outcome"]["status"], r["decision"]["outcome"]["status"])
+        out.append(
+            "**Built into the workflow (2026-12-20, re-run in the Playground on D02, `runs/raw/deep_fix_D02.json`).** "
+            "Extract now also returns `date_of_death_as_printed` (*copy it character by character, keep Devanagari digits*), and four "
+            "Check-block formula steps convert it in code: `mid()` takes each character, `in()`/`if()` map 0-9 and \u0966-\u096f to their "
+            "values, day/month/year are range-checked (the year step also checks the length and both separators), and the day number is "
+            "built from them; the date rules then compare that number. Anything that is not a digit gives no value, so the claim goes to a "
+            "person instead of a guessed date. `tests/test_digit_calc.py` runs the same formulas offline on 3,390 dates (both scripts, three "
+            "separators): 0 wrong, 7/7 malformed inputs refused.")
+        out.append("")
+        out.append(
+            f"**Real run result:** the code conversion worked end to end (`{printed}` -> day {c1.get('death_day')}, month "
+            f"{c1.get('death_month')}, year {c1.get('death_year')}), but Extract copied the last digit of the year as "
+            f"`{printed[-1:]}` ({printed[-1:].translate(DEV)}) where the page prints \u096c (6). Its own converted date in the same run was "
+            f"`{e1.get('date_of_death')}`. So the earlier miss is a **reading** error of the Devanagari \u096c in Extract (2024 then 2025), not "
+            f"only a conversion error. D02 is still **{got}** (safe: last pension credit 01/11/2026 looks later than the converted "
+            f"death date, so it is held for a person, not approved).")
+    p = os.path.join(ROOT, "runs", "raw", "parse_D02_ocr3.json")
+    if os.path.exists(p):
+        d = json.load(open(p, encoding="utf-8"))
+        dod = d["output_as_written"]["pages"][0]["content"]["fields"].get("\u092e\u0943\u0924\u094d\u092f\u0941 \u0915\u0940 \u0924\u093f\u0925\u093f", "")
+        conv = dod.translate(DEV)
+        out.append("")
+        out.append(
+            f"**The reader that gets it right:** the **Parse** solution with an OCR 3.0 instruction (*keep Hindi in Devanagari ... copy every "
+            f"number exactly as printed*) read the same page's date as `{dod}`; the same digit map gives `{conv}` "
+            f"({'matches' if conv == want else 'does NOT match'} the truth `{want}`), and with it every D02 rule passes (APPROVE, 4/4). The "
+            f"workflow's Parse block has no instruction box, so this read cannot yet feed the Check block inside one workflow; next step: a "
+            f"Parse-with-instructions step whose fields the Check block can use, or a second read of the date that must agree.")
+    return "\n".join(out) if out else "(no fix run recorded)"
 
 
 def main():
@@ -124,7 +152,9 @@ def main():
 
     L = ["# Deep-read results (D01-D04): Patram beyond plain OCR", "",
          "Workflow `workflow/deep-read.json` (Playground, 2026-12-20). Expected outcomes and every ground-truth value were written in "
-         "`make_deep.py` / `tests/deep_truth.json` before any run. Raw downloads: `runs/raw/deep_*.json`. Rebuild: `python3 runs/score_deep.py`.", "",
+         "`make_deep.py` / `tests/deep_truth.json` before any run. Raw downloads: `runs/raw/deep_*.json`. Rebuild: `python3 runs/score_deep.py`. "
+         "D02 is from the current workflow (digits converted in code); D01, D03 and D04 were run with the version before it, whose date rules "
+         "used Extract's own converted date (their dates are printed in 0-9, which the new steps convert to the same values; not re-run, to save credits).", "",
          "| Case | What is hard | Expected | Workflow | Rules that held it | Chat: pension paid after death? | Chat: OCR 3.0 masked table |",
          "|---|---|---|---|---|---|---|"]
     hard = {"D01": "3-row family table; transaction table", "D02": "certificate only in Hindi, Devanagari digits",
@@ -133,16 +163,16 @@ def main():
         L.append(f"| {cid} | {hard[cid]} | {exp} | {got} ({'OK' if ok else 'MISS'}) | {fl} | `{q1[:70].replace('|', '/')}` ({'OK' if q1_ok else 'wrong'}) | {'OK' if q2_ok else 'wrong'} |")
     n = len(rows)
     L += ["", f"- **Decisions:** {sum(r[3] for r in rows)}/{n} correct.",
-          f"- **Fields read correctly:** {fields_ok}/{fields_n} (names, dates incl. Devanagari digits converted, codes, money; transliteration counted).",
+          f"- **Fields read correctly:** {fields_ok}/{fields_n} (names, dates incl. Devanagari digits, codes, money; transliteration counted).",
           f"- **Table cells read correctly:** {tables_ok}/{tables_n} (family table + pension-credit rows, cell by cell).",
           f"- **Abstention probes:** {abst_ok}/{abst_n} left empty as they should be (cause of death is never printed; D03's registration no. is smudged).",
           f"- **Chat with earlier findings (pension paid after death):** {sum(r[6] for r in rows)}/{n} correct.",
           f"- **OCR 3.0 prompt (only the table, as JSON, hide dates of birth):** {sum(r[7] for r in rows)}/{n} correct and masked.", "",
-          "## Way around the one misread: transcribe in Patram, convert digits in code", "",
+          "## The one misread (D02): digits converted in code inside the workflow", "",
           parse_note(), "",
           "## What the runs say about using Patram", "",
           "- **Reading is the strong part.** Typed, handwritten-style, skewed and faded, tilted phone photo, Hindi-only: every name, code, amount and table cell "
-          "was read right; the only miss is the year written in Devanagari digits when Extract was asked to *convert* it.",
+          "was read right; the only miss is the Devanagari digit \u096c (6) in D02's year, misread by Extract in both runs (as 4, then as 5).",
           "- **Abstention works at field level.** On D03 only the smudged registration number came back null; the rest of the page was read. "
           "`cause_of_death` (never printed) stayed null on all four.",
           "- **Tables:** the nominee is taken from the row marked *Yes* (row 2 on D04, where the spouse died earlier), not the first row. "
