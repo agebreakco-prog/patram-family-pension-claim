@@ -69,3 +69,7 @@ Stress set: **5/6** correct.
 - **Rate limits:** running more than about 2 claims (8 model steps) per minute returned HTTP 429, and parallel model steps once returned a server error. The workflow runs its 4 Extract steps one after another with 2 retries each. Batches of 2 claims ran cleanly.
 - **Test set limits:** all documents are typed synthetic pages from one generator (plus one handwriting-style font, one Hindi-English page). Real scans of real forms will be messier; the 25 cases are a smoke test, not a benchmark. The rules were written once and tested on C01 only before the full run.
 
+
+## Deep-read set (Patram beyond OCR)
+
+Four harder claims (Hindi-only certificate, handwriting, phone photo, family and transaction tables, field-level abstention, an OCR 3.0 prompt, Chat with earlier findings) run through `workflow/deep-read.json` on 2026-12-20: see [`deep_results.md`](deep_results.md). Decisions 3/4, fields 50/51, table cells 66/66, abstention probes 5/5, OCR 3.0 masked table 4/4, Chat date comparison 0/4 (kept out of the decision).

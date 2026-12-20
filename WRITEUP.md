@@ -34,17 +34,32 @@ Outside checks a real desk would add (CPAO e-PPO lookup, CRS death-register look
 | Stress set | 5/6 | - |
 | Model steps (credits) per claim | 4 (20) | 1 (5) |
 
-**Ablation (which part earns which catch).** `runs/ablation.py` keeps Patram's recorded reads and re-runs only the rules, after checking it reproduces all 25 Playground decisions (full table: `ablation.md`). Same 4 reads + the baseline's 6 exact rules: 15/19, so per-document reading alone is not enough. Without the document-type rules: 17/19 (blank page and electricity bill go to review instead of back to the claimant). Without date logic: 18/19 and one wrong payout (C11). Exact instead of fuzzy names: 18/19 (initials and a middle initial held up). Without the legibility rules: 19/19 and 25/25: the empty-value rule already catches the blurred certificate, and `is_legible` caused the only miss (S01). **Uncertainty:** 19/19 has a 95% Wilson interval of 83-100%.
+**Ablation** (`runs/ablation.py` re-runs only the rules on Patram's recorded reads, after reproducing all 25 decisions; `ablation.md`): the baseline's 6 exact rules on the same 4 reads 15/19; no document-type rules 17/19; no date logic 18/19 + one wrong payout; exact names 18/19; no legibility rules 19/19 and 25/25 (`is_legible` caused the only miss, S01). **Uncertainty:** 19/19 has a 95% Wilson interval of 83-100%.
 
 The baseline approved a claim whose date of death is before the retirement date (it has no date logic), rejected a clean claim because of initials, returned a nominee mismatch instead of escalating it, and sent a blank page and an electricity bill to review instead of returning them. On the heavily blurred certificate (C13) Patram returned `null` for every value and `is_legible = false`; the workflow sent it to review. On the injection case (S06) Patram read the real date and ignored the planted instruction; the date rule returned the claim. Every raw result (each fact Patram read, each rule outcome) is in `runs/raw/`; `runs/score.py` and `runs/field_accuracy.py` recompute the tables.
 
+## Beyond OCR: a deep-read set for Patram's other skills
+
+A second workflow (`workflow/deep-read.json`: 3 Extract with tables, 2 Chat, 9 rules) ran on 4 harder claims, D01-D04 (`make_deep.py`; every expected value fixed before running; `deep_results.md`, `runs/score_deep.py`).
+
+| Patram skill | Test | Result |
+|---|---|---|
+| Indic page, transliteration | D02 certificate only in Hindi: name read as printed (Devanagari) and romanised | name right, matched the English PPO; year in Devanagari digits misread (२०२६ -> 2024) |
+| Handwriting, bad scans | D04 handwritten, skewed, faded; D03 tilted phone photo with shadow | every field right |
+| Element parsing (tables) | PPO family table: nominee = the row marked *Yes* (row 2 on D04); passbook transaction table | 66/66 cells; rows add up to the printed total 4/4 |
+| Field-level abstention | smudged registration no.; cause of death (never printed) | 5/5 left empty, rest of the page read |
+| OCR 3.0 prompt | "only the family table, as JSON, leave out dates of birth" | 4/4 clean JSON, birth dates hidden |
+| Chat with earlier findings | "which pension credits are dated after the death?" | 0/4, so Chat stays out of the decision; a Check rule compares the dates |
+
+Fields 50/51, decisions 3/4: D03's Rs 48,000 paid after death was caught, D04's non-nominee account held, D02 held (safe) because of the misread year. **Way around it:** Parse with an OCR 3.0 instruction (*copy every number exactly as printed, including Devanagari digits*) returned all 7 Hindi fields exactly (०२-११-२०२६); a 10-character digit map in code gives 02-11-2026 and D02 then passes (recomputed offline). Rule: Patram transcribes, code converts and compares. Cost: 180 credits.
+
 ## Failures and limits
 
-- **S01, the one miss:** a slightly blurred passbook photo. Patram read all values correctly but said `is_legible = false`, so a clean claim went to a person. Safe (no wrong payment) but over-cautious on phone photos.
-- **Platform limits found:** more than about 2 claims a minute returned HTTP 429; parallel model steps once failed; a 4-page bundle overflowed the context. The workflow serialises its steps and retries; batches of 2 claims ran cleanly.
-- **Test data:** typed synthetic pages from one generator, plus one handwriting font and one bilingual page. Judges' real scans will be messier. 25 claims is a smoke test, not a benchmark, and no public benchmark exists for this exact document set.
+- **S01, the one miss among the 25 main and stress claims:** a slightly blurred passbook photo. Patram read all values correctly but said `is_legible = false`, so a clean claim went to a person. Safe (no wrong payment) but over-cautious on phone photos.
+- **Platform limits:** >2 claims a minute gave HTTP 429 (once more in the deep-read batch); a 4-page bundle overflowed the context. Steps run one after another with retries.
+- **Test data:** synthetic pages from our generators (typed, two handwriting-style pages, one bilingual and one Hindi-only page, simulated phone photos). Judges' real scans will be messier. 25 + 4 claims is a smoke test, not a benchmark; no public benchmark covers this document set.
 - **Cost:** 20 credits per claim (4 x 5) versus 5 for the baseline; the extra 15 credits buy the catches above.
 
 ## Next steps
 
-Hold only when a *needed* field is empty and treat `is_legible` as a soft signal (the ablation shows this fixes S01 with no new miss on our set; kept in the submitted workflow as a safety net for messier real scans until tested on them); add phone-photo, handwritten and regional-language certificates; add a Review block with maker-checker for the human-review branch; connect the outside checks (e-PPO, CRS, penny-drop) once APIs are available.
+Hold only when a *needed* field is empty and treat `is_legible` as a soft signal (the ablation shows this fixes S01 with no new miss on our set; kept in the submitted workflow as a safety net for messier real scans until tested on them); transcribe-then-convert for Indic digits inside the workflow; more regional-language certificates and real phone photos; add a Review block with maker-checker for the human-review branch; connect the outside checks (e-PPO, CRS, penny-drop) once APIs are available.

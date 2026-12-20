@@ -1,0 +1,12 @@
+# internal notes and local helpers
+PLAN.md
+runs/grab.sh
+__pycache__/
+# regenerable upload copies, failed baseline attempts and video frames
+runs/upload/
+runs/baseline_upload/
+runs/baseline_upload_half/
+runs/baseline_upload_grid/
+video/frames/
+WRITEUP.html
+runs/upload_deep/
