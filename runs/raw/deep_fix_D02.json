@@ -1,0 +1,269 @@
+[
+  {
+    "run": 1,
+    "file": "D02_death_cert.png",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [
+        {
+          "id": "r01",
+          "label": "Death certificate, any script: document_title_english contains death certificate",
+          "status": "pass",
+          "detail": "Death certificate, any script: document_title_english contains “death certificate”."
+        },
+        {
+          "id": "r02",
+          "label": "Death certificate, any script: deceased_name_english is the same name as PPO family table: pensioner_name",
+          "status": "pass",
+          "detail": "Death certificate, any script: deceased_name_english (Abdul Rahim Sheikh) and PPO family table: pensioner_name (Abdul Rahim Shaikh) are the same name: 94% alike, at least 85%."
+        },
+        {
+          "id": "r03",
+          "label": "Day of death, digits converted in code is between 1 and 31",
+          "status": "pass",
+          "detail": "Day of death, digits converted in code is 2, between 1 and 31."
+        },
+        {
+          "id": "r04",
+          "label": "Month of death, digits converted in code is between 1 and 12",
+          "status": "pass",
+          "detail": "Month of death, digits converted in code is 11, between 1 and 12."
+        },
+        {
+          "id": "r05",
+          "label": "Year of death, digits converted in code is between 1900 and 2100",
+          "status": "pass",
+          "detail": "Year of death, digits converted in code is 2,025, between 1900 and 2100."
+        },
+        {
+          "id": "r06",
+          "label": "Date of death (converted in code) is after retirement is a date after ",
+          "status": "pass",
+          "detail": "Date of death (converted in code) is after retirement is 02/11/2025, after PPO family table: retirement_date (30/06/2009)."
+        },
+        {
+          "id": "r07",
+          "label": "c1.death_date is before today",
+          "status": "pass",
+          "detail": "c1.death_date is 02/11/2025, before today (20/12/2026)."
+        },
+        {
+          "id": "r08",
+          "label": "PPO family table: nominee_name was read",
+          "status": "pass",
+          "detail": "PPO family table: nominee_name was read: Nasreen Shaikh."
+        },
+        {
+          "id": "r09",
+          "label": "Statement table: account_holder is the same name as PPO family table: nominee_name",
+          "status": "pass",
+          "detail": "Statement table: account_holder (Nasreen Shaikh) and PPO family table: nominee_name (Nasreen Shaikh) are the same name: 100% alike, at least 85%."
+        },
+        {
+          "id": "r10",
+          "label": "Statement table: last_pension_credit_date is before c1.death_date",
+          "status": "flag",
+          "detail": "Statement table: last_pension_credit_date is 01/11/2026, not before c1.death_date (02/11/2025)."
+        },
+        {
+          "id": "r11",
+          "label": "Statement table: every pension_credits amount adds up to Statement table: total_pension_credited",
+          "status": "pass",
+          "detail": "Statement table: every pension_credits amount adds up to 82,500, which matches Statement table: total_pension_credited (82,500)."
+        }
+      ],
+      "figures": [
+        {
+          "label": "Day of death, digits converted in code",
+          "value": "2"
+        },
+        {
+          "label": "Month of death, digits converted in code",
+          "value": "11"
+        },
+        {
+          "label": "Year of death, digits converted in code",
+          "value": "2,025"
+        },
+        {
+          "label": "Date of death (converted in code) is after retirement",
+          "value": "20,394"
+        }
+      ],
+      "tables": [],
+      "outcome": {
+        "status": "refer",
+        "title": "Marked for human review",
+        "summary": "1 of 11 checks are marked for human review: Statement table: last_pension_credit_date is before c1.death_date."
+      }
+    },
+    "facts": {
+      "e1": {
+        "document_title_english": "Indian Civil Registration - Death Certificate",
+        "name_as_printed": "अब्दुल रहीम शेख",
+        "deceased_name_english": "Abdul Rahim Sheikh",
+        "date_of_death": "02/11/2024",
+        "date_of_death_as_printed": "०२-११-२०२५",
+        "registration_number": "DPUN202677300",
+        "cause_of_death": null
+      },
+      "e2": {
+        "ppo_number": "PPO/MH/2009/117045",
+        "pensioner_name": "Abdul Rahim Shaikh",
+        "retirement_date": "30/06/2009",
+        "nominee_name": "Nasreen Shaikh",
+        "nominee_relation": "Wife",
+        "family": [
+          {
+            "name": "Nasreen Shaikh",
+            "relationship": "Wife",
+            "date_of_birth": "25/06/1955",
+            "nominee": "Yes",
+            "remarks": null
+          },
+          {
+            "name": "Imran Shaikh",
+            "relationship": "Son",
+            "date_of_birth": "11/11/1980",
+            "nominee": "No",
+            "remarks": null
+          }
+        ]
+      },
+      "e3": {
+        "account_holder": "Nasreen Shaikh",
+        "account_number": "52100078812",
+        "total_pension_credited": 82500,
+        "last_pension_credit_date": "01/11/2026",
+        "pension_credits": [
+          {
+            "date": "01/09/2026",
+            "amount": 27500
+          },
+          {
+            "date": "01/10/2026",
+            "amount": 27500
+          },
+          {
+            "date": "01/11/2026",
+            "amount": 27500
+          }
+        ]
+      },
+      "c1": {
+        "death_day": 2,
+        "death_month": 11,
+        "death_year": 2025,
+        "death_date": 20394
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: D02_death_cert.png",
+      "startedAt": 1797765465869,
+      "endedAt": 1797765482936,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "Death certificate",
+          "type": "document",
+          "start": 1797765465870,
+          "end": 1797765467212,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "d2",
+          "title": "Pension Payment Order",
+          "type": "document",
+          "start": 1797765467212,
+          "end": 1797765468491,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "e1",
+          "title": "Death certificate, any script",
+          "type": "extract",
+          "start": 1797765467213,
+          "end": 1797765469600,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: document_title_english (text; the page title, translated into English if it is printed in Hindi. Empty if the page is blank.), name_as_printed (text; Name of the deceased exactly as printed, in the script printed (Devanagari or Latin) Leave it empty if you cannot read it clearly; never guess.), deceased_name_english (text; Name of the deceased in Latin letters; if it is printed only in Devanagari, transliterate it (e.g. रमेश -> Ramesh) Leave it empty if you cannot read it clearly; never guess.), date_of_death (a date written DD/MM/YYYY; Date of death as DD-MM-YYYY; convert Devanagari digits to 0-9 (the model's own conversion, kept only as a note) Leave it empty if you cannot read it clearly; never guess.), date_of_death_as_printed (text; Date of death copied exactly as printed, character by character: keep Devanagari digits (०-९) as Devanagari and 0-9 as 0-9, keep the separators, do not convert or reorder anything Leave it empty if you cannot read it clearly; never guess.), registration_number (a code written with no spaces; Registration number exactly as printed; empty if any part is covered or smudged Leave it empty if you cannot read it clearly; never guess.), cause_of_death (text; Cause of death, only if it is printed on this page; otherwise empty Leave it empty if you cannot read it clearly; never guess.). Use null for anything that is not on the page.",
+          "answer": "```json\n{\n  \"document_title_english\": \"Indian Civil Registration - Death Certificate\",\n  \"name_as_printed\": \"अब्दुल रहीम शेख\",\n  \"deceased_name_english\": \"Abdul Rahim Sheikh\",\n  \"date_of_death\": \"02-11-2024\",\n  \"date_of_death_as_printed\": \"०२-११-२०२५\",\n  \"registration_number\": \"D-PUN-2026-77300\",\n  \"cause_of_death\": null\n}\n```",
+          "retries": 0
+        },
+        {
+          "block": "d3",
+          "title": "Passbook statement",
+          "type": "document",
+          "start": 1797765468491,
+          "end": 1797765469420,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "e2",
+          "title": "PPO family table",
+          "type": "extract",
+          "start": 1797765469600,
+          "end": 1797765477303,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: ppo_number (a code written with no spaces; PPO number exactly as printed, with the slashes Leave it empty if you cannot read it clearly; never guess.), pensioner_name (text; Name of pensioner Leave it empty if you cannot read it clearly; never guess.), retirement_date (a date written DD/MM/YYYY; Date of retirement Leave it empty if you cannot read it clearly; never guess.), nominee_name (text; From the family details table: the name in the row whose 'Family pension nominee' column says Yes (not simply the first row) Leave it empty if you cannot read it clearly; never guess.), nominee_relation (text; Relationship in that same row Leave it empty if you cannot read it clearly; never guess.). Use null for anything that is not on the page.",
+          "answer": "{\"ppo_number\": \"PPO/MH/2009/117045\", \"pensioner_name\": \"Abdul Rahim Shaikh\", \"retirement_date\": \"30/06/2009\", \"nominee_name\": \"Nasreen Shaikh\", \"nominee_relation\": \"Wife\"}\n{\"family\":[{\"name\":\"Nasreen Shaikh\",\"relationship\":\"Wife\",\"date_of_birth\":\"1955-06-25\",\"nominee\":\"Yes\",\"remarks\":null},{\"name\":\"Imran Shaikh\",\"relationship\":\"Son\",\"date_of_birth\":\"1980-11-11\",\"nominee\":\"No\",\"remarks\":null}]}",
+          "retries": 2
+        },
+        {
+          "block": "e3",
+          "title": "Statement table",
+          "type": "extract",
+          "start": 1797765477303,
+          "end": 1797765479965,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: account_holder (text; Account holder name Leave it empty if you cannot read it clearly; never guess.), account_number (a code written with no spaces; Account number, digits only Leave it empty if you cannot read it clearly; never guess.), total_pension_credited (an amount as a plain number, with no currency sign or commas; the 'Total pension credited on this page' amount printed below the table Leave it empty if you cannot read it clearly; never guess.), last_pension_credit_date (a date written DD/MM/YYYY; date of the last row whose description starts with PENSION Leave it empty if you cannot read it clearly; never guess.). Use null for anything that is not on the page.",
+          "answer": "{\"account_holder\": \"Nasreen Shaikh\", \"account_number\": \"52100078812\", \"total_pension_credited\": 82500, \"last_pension_credit_date\": \"01-11-2026\"}\n{\"pension_credits\":[{\"date\":\"2026-09-01\",\"amount\":27500},{\"date\":\"2026-10-01\",\"amount\":27500},{\"date\":\"2026-11-01\",\"amount\":27500}]}",
+          "retries": 0
+        },
+        {
+          "block": "q1",
+          "title": "Pension paid after death?",
+          "type": "ask",
+          "start": 1797765479965,
+          "end": 1797765481041,
+          "status": "done",
+          "prompt": "What has been found so far:\nDeath certificate, any script: {\"document_title_english\":\"Indian Civil Registration - Death Certificate\",\"name_as_printed\":\"अब्दुल रहीम शेख\",\"deceased_name_english\":\"Abdul Rahim Sheikh\",\"date_of_death\":\"02/11/2024\",\"date_of_death_as_printed\":\"०२-११-२०२५\",\"registration_number\":\"DPUN202677300\",\"cause_of_death\":null}\nPPO family table: {\"ppo_number\":\"PPO/MH/2009/117045\",\"pensioner_name\":\"Abdul Rahim Shaikh\",\"retirement_date\":\"30/06/2009\",\"nominee_name\":\"Nasreen Shaikh\",\"nominee_relation\":\"Wife\",\"family\":[{\"name\":\"Nasreen Shaikh\",\"relationship\":\"Wife\",\"date_of_birth\":\"25/06/1955\",\"nominee\":\"Yes\",\"remarks\":null},{\"name\":\"Imran Shaikh\",\"relationship\":\"Son\",\"date_of_birth\":\"11/11/1980\",\"nominee\":\"No\",\"remarks\":null}]}\nStatement table: {\"account_holder\":\"Nasreen Shaikh\",\"account_number\":\"52100078812\",\"total_pension_credited\":82500,\"last_pension_credit_date\":\"01/11/2026\",\"pension_credits\":[{\"date\":\"01/09/2026\",\"amount\":27500},{\"date\":\"01/10/2026\",\"amount\":27500},{\"date\":\"01/11/2026\",\"amount\":27500}]}\n\nThe date of death is the date_of_death value in 'What has been found so far' above (written DD/MM/YYYY). Look at the rows on this page whose description starts with PENSION. Write the date of every such row that is later than the date of death, then add up their credit amounts. Reply on one line: AFTER DEATH: <dates, or none> | TOTAL: <rupees, 0 if none>. Only if date_of_death above is null, reply CANNOT TELL.",
+          "answer": "AFTER DEATH: 01/09/2026, 01/10/2026, 01/11/2026 | TOTAL: 82500",
+          "retries": 0
+        },
+        {
+          "block": "q2",
+          "title": "Family table, masked (OCR 3.0 prompt)",
+          "type": "ask",
+          "start": 1797765481041,
+          "end": 1797765482924,
+          "status": "done",
+          "prompt": "Read only the family details table (Part III). Return it as a JSON array of objects with keys name, relationship, nominee. Leave out the dates of birth and everything outside the table. Do not add any other text.",
+          "answer": "```json\n[\n  {\n    \"name\": \"Nasreen Shaikh\",\n    \"relationship\": \"Wife\",\n    \"nominee\": \"Yes\"\n  },\n  {\n    \"name\": \"Imran Shaikh\",\n    \"relationship\": \"Son\",\n    \"nominee\": \"No\"\n  }\n]\n```",
+          "retries": 1
+        },
+        {
+          "block": "c1",
+          "title": "Deep-read checks",
+          "type": "check",
+          "start": 1797765482924,
+          "end": 1797765482935,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        }
+      ]
+    }
+  }
+]
