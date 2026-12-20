@@ -14,7 +14,7 @@ All documents in this repository are **synthetic** (fictional people, generated 
 | Fields read correctly (25 claims) | **418/418** | - |
 | Harder stress set | 5/6 | - |
 
-Details, per-case table and honest failure notes: [`results.md`](results.md). Write-up (2 pages): [`WRITEUP.pdf`](WRITEUP.pdf). Silent captioned demo (2:56): [`video/family-pension-demo.mp4`](video/family-pension-demo.mp4).
+Details, per-case table and honest failure notes: [`results.md`](results.md). Ablation (which rule group earns which catch, computed offline from the recorded Patram reads, no new model calls): [`ablation.md`](ablation.md). 19/19 has a 95% Wilson interval of 83-100%: this is a 25-claim test of the design, not a production error rate. Write-up (2 pages): [`WRITEUP.pdf`](WRITEUP.pdf). Silent captioned demo (2:56): [`video/family-pension-demo.mp4`](video/family-pension-demo.mp4).
 
 ## The workflow
 
@@ -35,7 +35,21 @@ The naive baseline (`workflow/baseline.json`): one Extract over a single 2x2 con
 4. Press **Download JSON** under Batch results and save it in `runs/raw/` (names starting `full_`, `base_` or `stress_`).
 5. `python3 runs/score.py` rebuilds `results.md` / `results.csv`; `python3 runs/field_accuracy.py` checks every value Patram read against the generator's ground truth.
 
-The baseline is the same with `workflow/baseline.json` and the files in `runs/baseline_upload_grid/`.
+The baseline is the same with `workflow/baseline.json` and the files in `runs/baseline_upload_grid/`. `python3 runs/ablation.py` rebuilds `ablation.md` from the raw downloads (standard library only).
+
+## Try it on your own documents (for judges)
+
+1. Import `workflow/family-pension.json` as above.
+2. Put one claim's four pages in the four Document blocks: claim form, death certificate, PPO, passbook first page (PNG, JPG or single-page PDF). Batch mode is optional; one file per block is one claim.
+3. Press **Run**. The Check block shows each of the 24 rules with the values Patram read, and the outcome: *Passes every check* (approve), *Does not pass* (return to claimant, with the failing rule) or *Marked for human review*.
+4. What to expect on real scans: names written with initials or a middle initial matched in our tests (fuzzy rule, 85% similarity threshold); a page Patram cannot read gives empty values and goes to human review rather than a guess; a wrong document in a slot is returned. Field names expected from each page are listed in each Extract block.
+
+## Known limitations
+
+- Tested on 25 synthetic claims from one generator (typed pages, plus one handwriting-style and one Hindi-English page). Real PPO and passbook layouts vary by bank and treasury; we expect more human-review referrals on them, not wrong approvals, because every empty value is held.
+- `is_legible` is conservative: it sent one slightly blurred but correctly read passbook photo to a person (S01). The ablation shows dropping it would fix S01 on our set; it stays in as a safety net until tested on real phone photos.
+- Outside checks a real desk needs (e-PPO lookup, death-register lookup, penny-drop account check) are not called; they are listed in the workflow, not faked.
+- Playground limits: about 2 claims per minute before HTTP 429; 20 credits per claim.
 
 ## Files
 
@@ -48,6 +62,7 @@ The baseline is the same with `workflow/baseline.json` and the files in `runs/ba
 | `runs/raw/` | Unedited Playground batch-result downloads (every fact and rule result) |
 | `runs/score.py`, `runs/field_accuracy.py` | Scoring scripts |
 | `results.md`, `results.csv` | Results table |
+| `ablation.md`, `runs/ablation.py` | Ablation by rule group, recomputed from `runs/raw/` |
 | `WRITEUP.md`, `WRITEUP.pdf` | 2-page write-up |
 | `video/` | Demo video and the script that builds it from screenshots (`make_video.py`, needs ffmpeg) |
 

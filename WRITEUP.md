@@ -4,7 +4,7 @@ Track 1 (Paperwork on autopilot), BharatGen Playground, no code. Mick Paja. All 
 
 ## Problem
 
-When a central or state government pensioner dies, the spouse or nominee claims family pension. At a bank's Centralised Pension Processing Centre (CPPC) or a treasury desk, a clerk checks four papers by hand: the **claim form** (Form 14), the **death certificate**, the **Pension Payment Order (PPO)** and the **claimant's passbook**. The clerk must make sure the dead person is the pensioner, the claimant is the family-pension nominee named on the PPO, and the money will go to the claimant's own account. Errors are costly both ways: a widow waits months because a form went back and forth, or pension is credited to the wrong account and must later be recovered. Most claims are routine; a few need judgement. The goal is to let Patram do the reading, let free rules do the checking, and send only the claims that need judgement to a person.
+When a central or state government pensioner dies, the spouse or nominee claims family pension. At a bank's Centralised Pension Processing Centre (CPPC) or a treasury desk, a clerk checks four papers by hand: the **claim form** (Form 14), the **death certificate**, the **Pension Payment Order (PPO)** and the **claimant's passbook**. The clerk must make sure the dead person is the pensioner, the claimant is the family-pension nominee named on the PPO, and the money will go to the claimant's own account. Errors are costly both ways: a widow waits months because a form went back and forth, or pension is credited to the wrong account and must later be recovered. The scale is large: the central government alone has about 70 lakh (7 million) pensioners (DoPPW, 2024), before state, defence and bank pensions, and each pensioner's death starts one of these claims. Most claims are routine; a few need judgement. The goal is to let Patram do the reading, let free rules do the checking, and send only the claims that need judgement to a person.
 
 ## Approach
 
@@ -34,6 +34,8 @@ Outside checks a real desk would add (CPAO e-PPO lookup, CRS death-register look
 | Stress set | 5/6 | - |
 | Model steps (credits) per claim | 4 (20) | 1 (5) |
 
+**Ablation (which part earns which catch).** `runs/ablation.py` keeps Patram's recorded reads and re-runs only the rules, after checking it reproduces all 25 Playground decisions (full table: `ablation.md`). Same 4 reads + the baseline's 6 exact rules: 15/19, so per-document reading alone is not enough. Without the document-type rules: 17/19 (blank page and electricity bill go to review instead of back to the claimant). Without date logic: 18/19 and one wrong payout (C11). Exact instead of fuzzy names: 18/19 (initials and a middle initial held up). Without the legibility rules: 19/19 and 25/25: the empty-value rule already catches the blurred certificate, and `is_legible` caused the only miss (S01). **Uncertainty:** 19/19 has a 95% Wilson interval of 83-100%.
+
 The baseline approved a claim whose date of death is before the retirement date (it has no date logic), rejected a clean claim because of initials, returned a nominee mismatch instead of escalating it, and sent a blank page and an electricity bill to review instead of returning them. On the heavily blurred certificate (C13) Patram returned `null` for every value and `is_legible = false`; the workflow sent it to review. On the injection case (S06) Patram read the real date and ignored the planted instruction; the date rule returned the claim. Every raw result (each fact Patram read, each rule outcome) is in `runs/raw/`; `runs/score.py` and `runs/field_accuracy.py` recompute the tables.
 
 ## Failures and limits
@@ -45,4 +47,4 @@ The baseline approved a claim whose date of death is before the retirement date 
 
 ## Next steps
 
-Hold only when a *needed* field is empty and treat `is_legible` as a soft signal (fixes S01); add phone-photo, handwritten and regional-language certificates; add a Review block with maker-checker for the human-review branch; connect the outside checks (e-PPO, CRS, penny-drop) once APIs are available.
+Hold only when a *needed* field is empty and treat `is_legible` as a soft signal (the ablation shows this fixes S01 with no new miss on our set; kept in the submitted workflow as a safety net for messier real scans until tested on them); add phone-photo, handwritten and regional-language certificates; add a Review block with maker-checker for the human-review branch; connect the outside checks (e-PPO, CRS, penny-drop) once APIs are available.
