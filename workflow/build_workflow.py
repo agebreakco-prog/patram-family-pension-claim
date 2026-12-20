@@ -45,6 +45,49 @@ def rule(field, op, severity, value="", other="", value2="", label=None):
     return r
 
 
+# Indic digits, converted in code (not by the model). Patram copies the date exactly as printed (०२-११-२०२६ or 02-11-2026);
+# these Check-block formulas read it character by character with mid(), map each of 0-9 and ०-९ to its value with in()/if(),
+# and build the day number that the date rules compare. Anything else (a stray letter, a wrong length or separator) gives no
+# value, so the rule is marked for human review instead of guessing.
+DEV_DIGITS = "\u0966\u0967\u0968\u0969\u096a\u096b\u096c\u096d\u096e\u096f"
+
+
+def calc_digit(src, pos):
+    c = f"mid({src}, {pos}, 1)"
+    expr = '"?"'
+    for d in range(9, -1, -1):
+        expr = f'if(in({c}, "{d}", "{DEV_DIGITS[d]}"), {d}, {expr})'
+    return expr
+
+
+def calc_number(src, positions):
+    n = len(positions)
+    return " + ".join(calc_digit(src, p) + (f" * {10 ** (n - 1 - i)}" if n - 1 - i else "") for i, p in enumerate(positions))
+
+
+def date_from_digits(src, prefix, block="c1"):
+    """keyed calc rules for a DD-MM-YYYY date copied as printed: day, month, year (range-checked; the year step also checks
+    the length and the two separators), then the day number (days since 1970-01-01, as the Check block stores dates)."""
+    k = lambda s: f"{block}.{prefix}_{s}"
+    sep = lambda p: f'if(in(mid({src}, {p}, 1), "-", "/", "."), 1, "?")'
+    shape = f'if(len({src}) == 10, 1, "?") * {sep(3)} * {sep(6)}'
+    ya = f"({k('year')} - if({k('month')} <= 2, 1, 0))"
+    era = f"floor({ya} / 400)"
+    yoe = f"({ya} - {era} * 400)"
+    mp = f"if({k('month')} > 2, {k('month')} - 3, {k('month')} + 9)"
+    day_number = (f"{era} * 146097 + {yoe} * 365 + floor({yoe} / 4) - floor({yoe} / 100) "
+                  f"+ floor((153 * {mp} + 2) / 5) + {k('day')} - 1 - 719468")
+    return {"day": calc_number(src, [1, 2]), "month": calc_number(src, [4, 5]),
+            "year": f"({calc_number(src, [7, 8, 9, 10])}) * {shape}", "date": day_number}
+
+
+def calc_rule(key, calc, op, severity, label, value="", value2="", other=""):
+    r = rule("", op, severity, value=value, value2=value2, other=other, label=label)
+    del r["field"]
+    r.update({"calc": calc, "key": key})
+    return r
+
+
 def full():
     blocks = [
         doc("d1", "Claim form", "Form 14, claim for family pension, filled in by the claimant", []),
@@ -161,7 +204,8 @@ def deep():
             f("document_title_english", "str", "the page title, translated into English if it is printed in Hindi. Empty if the page is blank."),
             f("name_as_printed", "str", "Name of the deceased exactly as printed, in the script printed (Devanagari or Latin)" + ABSTAIN),
             f("deceased_name_english", "str", "Name of the deceased in Latin letters; if it is printed only in Devanagari, transliterate it (e.g. \u0930\u092e\u0947\u0936 -> Ramesh)" + ABSTAIN),
-            f("date_of_death", "date", "Date of death as DD-MM-YYYY; convert Devanagari digits to 0-9" + ABSTAIN),
+            f("date_of_death", "date", "Date of death as DD-MM-YYYY; convert Devanagari digits to 0-9 (the model's own conversion, kept only as a note)" + ABSTAIN),
+            f("date_of_death_as_printed", "str", "Date of death copied exactly as printed, character by character: keep Devanagari digits (\u0966-\u096f) as Devanagari and 0-9 as 0-9, keep the separators, do not convert or reorder anything" + ABSTAIN),
             f("registration_number", "code", "Registration number exactly as printed; empty if any part is covered or smudged" + ABSTAIN),
             f("cause_of_death", "str", "Cause of death, only if it is printed on this page; otherwise empty" + ABSTAIN),
         ]),
@@ -196,12 +240,17 @@ def deep():
     rules = [
         rule("e1.document_title_english", "contains", "fail", value="death certificate"),
         rule("e1.deceased_name_english", "name_match", "flag", other="e2.pensioner_name"),
-        rule("e1.date_of_death", "present", "flag"),
-        rule("e1.date_of_death", "after", "flag", other="e2.retirement_date"),
-        rule("e1.date_of_death", "before", "flag"),
+    ]
+    dd = date_from_digits("e1.date_of_death_as_printed", "death")
+    rules += [
+        calc_rule("death_day", dd["day"], "between", "flag", "Day of death, digits converted in code", value="1", value2="31"),
+        calc_rule("death_month", dd["month"], "between", "flag", "Month of death, digits converted in code", value="1", value2="12"),
+        calc_rule("death_year", dd["year"], "between", "flag", "Year of death, digits converted in code", value="1900", value2="2100"),
+        calc_rule("death_date", dd["date"], "after", "flag", "Date of death (converted in code) is after retirement", other="e2.retirement_date"),
+        rule("c1.death_date", "before", "flag", label="Date of death is not in the future"),
         rule("e2.nominee_name", "present", "flag"),
         rule("e3.account_holder", "name_match", "flag", other="e2.nominee_name", label="Account holder is the PPO nominee"),
-        rule("e3.last_pension_credit_date", "before", "flag", other="e1.date_of_death", label="No pension credited after death"),
+        rule("e3.last_pension_credit_date", "before", "flag", other="c1.death_date", label="No pension credited after death"),
         rule("e3.pension_credits[*].amount", "sum_of", "flag", other="e3.total_pension_credited", label="Table read adds up to the printed total"),
     ]
     blocks.append({"id": "c1", "title": "Deep-read checks", "after": ["e1", "e2", "e3", "q2"], "type": "check", "rules": rules, "when": None})

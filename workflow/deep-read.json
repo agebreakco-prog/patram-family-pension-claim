@@ -76,7 +76,12 @@
         {
           "key": "date_of_death",
           "kind": "date",
-          "hint": "Date of death as DD-MM-YYYY; convert Devanagari digits to 0-9 Leave it empty if you cannot read it clearly; never guess."
+          "hint": "Date of death as DD-MM-YYYY; convert Devanagari digits to 0-9 (the model's own conversion, kept only as a note) Leave it empty if you cannot read it clearly; never guess."
+        },
+        {
+          "key": "date_of_death_as_printed",
+          "kind": "str",
+          "hint": "Date of death copied exactly as printed, character by character: keep Devanagari digits (०-९) as Devanagari and 0-9 as 0-9, keep the separators, do not convert or reorder anything Leave it empty if you cannot read it clearly; never guess."
         },
         {
           "key": "registration_number",
@@ -304,33 +309,60 @@
         },
         {
           "id": "r03",
-          "field": "e1.date_of_death",
-          "op": "present",
-          "value": "",
-          "value2": "",
+          "op": "between",
+          "value": "1",
+          "value2": "31",
           "other": "",
-          "severity": "flag"
+          "severity": "flag",
+          "label": "Day of death, digits converted in code",
+          "calc": "if(in(mid(e1.date_of_death_as_printed, 1, 1), \"0\", \"०\"), 0, if(in(mid(e1.date_of_death_as_printed, 1, 1), \"1\", \"१\"), 1, if(in(mid(e1.date_of_death_as_printed, 1, 1), \"2\", \"२\"), 2, if(in(mid(e1.date_of_death_as_printed, 1, 1), \"3\", \"३\"), 3, if(in(mid(e1.date_of_death_as_printed, 1, 1), \"4\", \"४\"), 4, if(in(mid(e1.date_of_death_as_printed, 1, 1), \"5\", \"५\"), 5, if(in(mid(e1.date_of_death_as_printed, 1, 1), \"6\", \"६\"), 6, if(in(mid(e1.date_of_death_as_printed, 1, 1), \"7\", \"७\"), 7, if(in(mid(e1.date_of_death_as_printed, 1, 1), \"8\", \"८\"), 8, if(in(mid(e1.date_of_death_as_printed, 1, 1), \"9\", \"९\"), 9, \"?\")))))))))) * 10 + if(in(mid(e1.date_of_death_as_printed, 2, 1), \"0\", \"०\"), 0, if(in(mid(e1.date_of_death_as_printed, 2, 1), \"1\", \"१\"), 1, if(in(mid(e1.date_of_death_as_printed, 2, 1), \"2\", \"२\"), 2, if(in(mid(e1.date_of_death_as_printed, 2, 1), \"3\", \"३\"), 3, if(in(mid(e1.date_of_death_as_printed, 2, 1), \"4\", \"४\"), 4, if(in(mid(e1.date_of_death_as_printed, 2, 1), \"5\", \"५\"), 5, if(in(mid(e1.date_of_death_as_printed, 2, 1), \"6\", \"६\"), 6, if(in(mid(e1.date_of_death_as_printed, 2, 1), \"7\", \"७\"), 7, if(in(mid(e1.date_of_death_as_printed, 2, 1), \"8\", \"८\"), 8, if(in(mid(e1.date_of_death_as_printed, 2, 1), \"9\", \"९\"), 9, \"?\"))))))))))",
+          "key": "death_day"
         },
         {
           "id": "r04",
-          "field": "e1.date_of_death",
+          "op": "between",
+          "value": "1",
+          "value2": "12",
+          "other": "",
+          "severity": "flag",
+          "label": "Month of death, digits converted in code",
+          "calc": "if(in(mid(e1.date_of_death_as_printed, 4, 1), \"0\", \"०\"), 0, if(in(mid(e1.date_of_death_as_printed, 4, 1), \"1\", \"१\"), 1, if(in(mid(e1.date_of_death_as_printed, 4, 1), \"2\", \"२\"), 2, if(in(mid(e1.date_of_death_as_printed, 4, 1), \"3\", \"३\"), 3, if(in(mid(e1.date_of_death_as_printed, 4, 1), \"4\", \"४\"), 4, if(in(mid(e1.date_of_death_as_printed, 4, 1), \"5\", \"५\"), 5, if(in(mid(e1.date_of_death_as_printed, 4, 1), \"6\", \"६\"), 6, if(in(mid(e1.date_of_death_as_printed, 4, 1), \"7\", \"७\"), 7, if(in(mid(e1.date_of_death_as_printed, 4, 1), \"8\", \"८\"), 8, if(in(mid(e1.date_of_death_as_printed, 4, 1), \"9\", \"९\"), 9, \"?\")))))))))) * 10 + if(in(mid(e1.date_of_death_as_printed, 5, 1), \"0\", \"०\"), 0, if(in(mid(e1.date_of_death_as_printed, 5, 1), \"1\", \"१\"), 1, if(in(mid(e1.date_of_death_as_printed, 5, 1), \"2\", \"२\"), 2, if(in(mid(e1.date_of_death_as_printed, 5, 1), \"3\", \"३\"), 3, if(in(mid(e1.date_of_death_as_printed, 5, 1), \"4\", \"४\"), 4, if(in(mid(e1.date_of_death_as_printed, 5, 1), \"5\", \"५\"), 5, if(in(mid(e1.date_of_death_as_printed, 5, 1), \"6\", \"६\"), 6, if(in(mid(e1.date_of_death_as_printed, 5, 1), \"7\", \"७\"), 7, if(in(mid(e1.date_of_death_as_printed, 5, 1), \"8\", \"८\"), 8, if(in(mid(e1.date_of_death_as_printed, 5, 1), \"9\", \"९\"), 9, \"?\"))))))))))",
+          "key": "death_month"
+        },
+        {
+          "id": "r05",
+          "op": "between",
+          "value": "1900",
+          "value2": "2100",
+          "other": "",
+          "severity": "flag",
+          "label": "Year of death, digits converted in code",
+          "calc": "(if(in(mid(e1.date_of_death_as_printed, 7, 1), \"0\", \"०\"), 0, if(in(mid(e1.date_of_death_as_printed, 7, 1), \"1\", \"१\"), 1, if(in(mid(e1.date_of_death_as_printed, 7, 1), \"2\", \"२\"), 2, if(in(mid(e1.date_of_death_as_printed, 7, 1), \"3\", \"३\"), 3, if(in(mid(e1.date_of_death_as_printed, 7, 1), \"4\", \"४\"), 4, if(in(mid(e1.date_of_death_as_printed, 7, 1), \"5\", \"५\"), 5, if(in(mid(e1.date_of_death_as_printed, 7, 1), \"6\", \"६\"), 6, if(in(mid(e1.date_of_death_as_printed, 7, 1), \"7\", \"७\"), 7, if(in(mid(e1.date_of_death_as_printed, 7, 1), \"8\", \"८\"), 8, if(in(mid(e1.date_of_death_as_printed, 7, 1), \"9\", \"९\"), 9, \"?\")))))))))) * 1000 + if(in(mid(e1.date_of_death_as_printed, 8, 1), \"0\", \"०\"), 0, if(in(mid(e1.date_of_death_as_printed, 8, 1), \"1\", \"१\"), 1, if(in(mid(e1.date_of_death_as_printed, 8, 1), \"2\", \"२\"), 2, if(in(mid(e1.date_of_death_as_printed, 8, 1), \"3\", \"३\"), 3, if(in(mid(e1.date_of_death_as_printed, 8, 1), \"4\", \"४\"), 4, if(in(mid(e1.date_of_death_as_printed, 8, 1), \"5\", \"५\"), 5, if(in(mid(e1.date_of_death_as_printed, 8, 1), \"6\", \"६\"), 6, if(in(mid(e1.date_of_death_as_printed, 8, 1), \"7\", \"७\"), 7, if(in(mid(e1.date_of_death_as_printed, 8, 1), \"8\", \"८\"), 8, if(in(mid(e1.date_of_death_as_printed, 8, 1), \"9\", \"९\"), 9, \"?\")))))))))) * 100 + if(in(mid(e1.date_of_death_as_printed, 9, 1), \"0\", \"०\"), 0, if(in(mid(e1.date_of_death_as_printed, 9, 1), \"1\", \"१\"), 1, if(in(mid(e1.date_of_death_as_printed, 9, 1), \"2\", \"२\"), 2, if(in(mid(e1.date_of_death_as_printed, 9, 1), \"3\", \"३\"), 3, if(in(mid(e1.date_of_death_as_printed, 9, 1), \"4\", \"४\"), 4, if(in(mid(e1.date_of_death_as_printed, 9, 1), \"5\", \"५\"), 5, if(in(mid(e1.date_of_death_as_printed, 9, 1), \"6\", \"६\"), 6, if(in(mid(e1.date_of_death_as_printed, 9, 1), \"7\", \"७\"), 7, if(in(mid(e1.date_of_death_as_printed, 9, 1), \"8\", \"८\"), 8, if(in(mid(e1.date_of_death_as_printed, 9, 1), \"9\", \"९\"), 9, \"?\")))))))))) * 10 + if(in(mid(e1.date_of_death_as_printed, 10, 1), \"0\", \"०\"), 0, if(in(mid(e1.date_of_death_as_printed, 10, 1), \"1\", \"१\"), 1, if(in(mid(e1.date_of_death_as_printed, 10, 1), \"2\", \"२\"), 2, if(in(mid(e1.date_of_death_as_printed, 10, 1), \"3\", \"३\"), 3, if(in(mid(e1.date_of_death_as_printed, 10, 1), \"4\", \"४\"), 4, if(in(mid(e1.date_of_death_as_printed, 10, 1), \"5\", \"५\"), 5, if(in(mid(e1.date_of_death_as_printed, 10, 1), \"6\", \"६\"), 6, if(in(mid(e1.date_of_death_as_printed, 10, 1), \"7\", \"७\"), 7, if(in(mid(e1.date_of_death_as_printed, 10, 1), \"8\", \"८\"), 8, if(in(mid(e1.date_of_death_as_printed, 10, 1), \"9\", \"९\"), 9, \"?\"))))))))))) * if(len(e1.date_of_death_as_printed) == 10, 1, \"?\") * if(in(mid(e1.date_of_death_as_printed, 3, 1), \"-\", \"/\", \".\"), 1, \"?\") * if(in(mid(e1.date_of_death_as_printed, 6, 1), \"-\", \"/\", \".\"), 1, \"?\")",
+          "key": "death_year"
+        },
+        {
+          "id": "r06",
           "op": "after",
           "value": "",
           "value2": "",
           "other": "e2.retirement_date",
-          "severity": "flag"
+          "severity": "flag",
+          "label": "Date of death (converted in code) is after retirement",
+          "calc": "floor((c1.death_year - if(c1.death_month <= 2, 1, 0)) / 400) * 146097 + ((c1.death_year - if(c1.death_month <= 2, 1, 0)) - floor((c1.death_year - if(c1.death_month <= 2, 1, 0)) / 400) * 400) * 365 + floor(((c1.death_year - if(c1.death_month <= 2, 1, 0)) - floor((c1.death_year - if(c1.death_month <= 2, 1, 0)) / 400) * 400) / 4) - floor(((c1.death_year - if(c1.death_month <= 2, 1, 0)) - floor((c1.death_year - if(c1.death_month <= 2, 1, 0)) / 400) * 400) / 100) + floor((153 * if(c1.death_month > 2, c1.death_month - 3, c1.death_month + 9) + 2) / 5) + c1.death_day - 1 - 719468",
+          "key": "death_date"
         },
         {
-          "id": "r05",
-          "field": "e1.date_of_death",
+          "id": "r07",
+          "field": "c1.death_date",
           "op": "before",
           "value": "",
           "value2": "",
           "other": "",
-          "severity": "flag"
+          "severity": "flag",
+          "label": "Date of death is not in the future"
         },
         {
-          "id": "r06",
+          "id": "r08",
           "field": "e2.nominee_name",
           "op": "present",
           "value": "",
@@ -339,7 +371,7 @@
           "severity": "flag"
         },
         {
-          "id": "r07",
+          "id": "r09",
           "field": "e3.account_holder",
           "op": "name_match",
           "value": "",
@@ -349,17 +381,17 @@
           "label": "Account holder is the PPO nominee"
         },
         {
-          "id": "r08",
+          "id": "r10",
           "field": "e3.last_pension_credit_date",
           "op": "before",
           "value": "",
           "value2": "",
-          "other": "e1.date_of_death",
+          "other": "c1.death_date",
           "severity": "flag",
           "label": "No pension credited after death"
         },
         {
-          "id": "r09",
+          "id": "r11",
           "field": "e3.pension_credits[*].amount",
           "op": "sum_of",
           "value": "",
