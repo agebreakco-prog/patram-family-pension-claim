@@ -31,7 +31,7 @@ Details, per-case table and honest failure notes: [`results.md`](results.md). **
 
 Decisions 3/4: D03 (Rs 48,000 credited after death, to be recovered) and D04 (account of the son, not the nominee) held for review; D01 approved; D02 held for review only because of the misread year (a safe error). **Way around the model's limit:** the **Parse** solution with an OCR 3.0 instruction (*keep Hindi in Devanagari ... copy every number exactly as printed*) returned all 7 Hindi fields exactly, date `०२-११-२०२६` (`runs/raw/parse_D02_ocr3.json`); a 10-character digit map in code gives 02-11-2026 and D02 then passes every rule (recomputed offline, not a Playground run). Lesson: let Patram transcribe and let code convert and compare.
 
-Re-run: import `workflow/deep-read.json`, add `runs/upload_deep/D0x_death_cert.png`, `..._ppo.png`, `..._statement.png` to the three Document blocks in case order (35 credits a claim; 2 claims a minute at most), download the batch JSON to `runs/raw/deep_*.json`, then `python3 runs/score_deep.py`. Credits used for this set: 180 (355 -> 175), including one run lost to a Chat error and one claim lost to HTTP 429.
+Re-run: import `workflow/deep-read.json`, run `python3 runs/make_uploads.py`, add `runs/upload_deep/D0x_death_cert.png`, `..._ppo.png`, `..._statement.png` to the three Document blocks in case order (35 credits a claim; 2 claims a minute at most), download the batch JSON to `runs/raw/deep_*.json`, then `python3 runs/score_deep.py`. Credits used for this set: 180 (355 -> 175), including one run lost to a Chat error and one claim lost to HTTP 429.
 
 ## The workflow
 
