@@ -1,0 +1,240 @@
+[
+  {
+    "run": 1,
+    "file": "D04_death_cert.png",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [
+        {
+          "id": "r01",
+          "label": "Death certificate, any script: document_title_english contains death certificate",
+          "status": "pass",
+          "detail": "Death certificate, any script: document_title_english contains “death certificate”."
+        },
+        {
+          "id": "r02",
+          "label": "Death certificate, any script: deceased_name_english is the same name as PPO family table: pensioner_name",
+          "status": "pass",
+          "detail": "Death certificate, any script: deceased_name_english (Gurpreet Kaur Sandhu) and PPO family table: pensioner_name (Gurpreet Kaur Sandhu) are the same name: 100% alike, at least 85%."
+        },
+        {
+          "id": "r03",
+          "label": "Death certificate, any script: date_of_death was read",
+          "status": "pass",
+          "detail": "Death certificate, any script: date_of_death was read: 08/08/2026."
+        },
+        {
+          "id": "r04",
+          "label": "Death certificate, any script: date_of_death is after PPO family table: retirement_date",
+          "status": "pass",
+          "detail": "Death certificate, any script: date_of_death is 08/08/2026, after PPO family table: retirement_date (31/12/2016)."
+        },
+        {
+          "id": "r05",
+          "label": "Death certificate, any script: date_of_death is before today",
+          "status": "pass",
+          "detail": "Death certificate, any script: date_of_death is 08/08/2026, before today (20/12/2026)."
+        },
+        {
+          "id": "r06",
+          "label": "PPO family table: nominee_name was read",
+          "status": "pass",
+          "detail": "PPO family table: nominee_name was read: Manpreet Kaur Sandhu."
+        },
+        {
+          "id": "r07",
+          "label": "Statement table: account_holder is the same name as PPO family table: nominee_name",
+          "status": "flag",
+          "detail": "Statement table: account_holder (Jaspreet Singh Sandhu) and PPO family table: nominee_name (Manpreet Kaur Sandhu) are 58% alike, below the 85% needed."
+        },
+        {
+          "id": "r08",
+          "label": "Statement table: last_pension_credit_date is before Death certificate, any script: date_of_death",
+          "status": "pass",
+          "detail": "Statement table: last_pension_credit_date is 01/08/2026, before Death certificate, any script: date_of_death (08/08/2026)."
+        },
+        {
+          "id": "r09",
+          "label": "Statement table: every pension_credits amount adds up to Statement table: total_pension_credited",
+          "status": "pass",
+          "detail": "Statement table: every pension_credits amount adds up to 109,500, which matches Statement table: total_pension_credited (109,500)."
+        }
+      ],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "refer",
+        "title": "Marked for human review",
+        "summary": "1 of 9 checks are marked for human review: Statement table: account_holder is the same name as PPO family table: nominee_name."
+      }
+    },
+    "facts": {
+      "e1": {
+        "document_title_english": "GOVERNMENT OF INDIA - DEATH CERTIFICATE",
+        "name_as_printed": "Gurpreet Kaur Sandhu",
+        "deceased_name_english": "Gurpreet Kaur Sandhu",
+        "date_of_death": "08/08/2026",
+        "registration_number": "DLUD202612933",
+        "cause_of_death": null
+      },
+      "e2": {
+        "ppo_number": "PPO/PB/2016/021590",
+        "pensioner_name": "Gurpreet Kaur Sandhu",
+        "retirement_date": "31/12/2016",
+        "nominee_name": "Manpreet Kaur Sandhu",
+        "nominee_relation": "Daughter",
+        "family": [
+          {
+            "name": "Harjit Singh Sandhu",
+            "relationship": "Husband",
+            "date_of_birth": "09/09/1954",
+            "nominee": "No",
+            "remarks": "died 03-2019"
+          },
+          {
+            "name": "Manpreet Kaur Sandhu",
+            "relationship": "Daughter",
+            "date_of_birth": "21/05/1990",
+            "nominee": "Yes",
+            "remarks": "disabled, lifelong"
+          },
+          {
+            "name": "Jaspreet Singh Sandhu",
+            "relationship": "Son",
+            "date_of_birth": "30/10/1982",
+            "nominee": "No",
+            "remarks": null
+          }
+        ]
+      },
+      "e3": {
+        "account_holder": "Jaspreet Singh Sandhu",
+        "account_number": "11223300457",
+        "total_pension_credited": 109500,
+        "last_pension_credit_date": "01/08/2026",
+        "pension_credits": [
+          {
+            "date": "01/06/2026",
+            "amount": 36500
+          },
+          {
+            "date": "01/07/2026",
+            "amount": 36500
+          },
+          {
+            "date": "01/08/2026",
+            "amount": 36500
+          }
+        ]
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: D04_death_cert.png",
+      "startedAt": 1797764264793,
+      "endedAt": 1797764278543,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "Death certificate",
+          "type": "document",
+          "start": 1797764264793,
+          "end": 1797764266196,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "d2",
+          "title": "Pension Payment Order",
+          "type": "document",
+          "start": 1797764266196,
+          "end": 1797764267136,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "e1",
+          "title": "Death certificate, any script",
+          "type": "extract",
+          "start": 1797764266197,
+          "end": 1797764268783,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: document_title_english (text; the page title, translated into English if it is printed in Hindi. Empty if the page is blank.), name_as_printed (text; Name of the deceased exactly as printed, in the script printed (Devanagari or Latin) Leave it empty if you cannot read it clearly; never guess.), deceased_name_english (text; Name of the deceased in Latin letters; if it is printed only in Devanagari, transliterate it (e.g. रमेश -> Ramesh) Leave it empty if you cannot read it clearly; never guess.), date_of_death (a date written DD/MM/YYYY; Date of death as DD-MM-YYYY; convert Devanagari digits to 0-9 Leave it empty if you cannot read it clearly; never guess.), registration_number (a code written with no spaces; Registration number exactly as printed; empty if any part is covered or smudged Leave it empty if you cannot read it clearly; never guess.), cause_of_death (text; Cause of death, only if it is printed on this page; otherwise empty Leave it empty if you cannot read it clearly; never guess.). Use null for anything that is not on the page.",
+          "answer": "```json\n{\n  \"document_title_english\": \"GOVERNMENT OF INDIA - DEATH CERTIFICATE\",\n  \"name_as_printed\": \"Gurpreet Kaur Sandhu\",\n  \"deceased_name_english\": \"Gurpreet Kaur Sandhu\",\n  \"date_of_death\": \"08-08-2026\",\n  \"registration_number\": \"D-LUD-2026-12933\",\n  \"cause_of_death\": null\n}\n```",
+          "retries": 1
+        },
+        {
+          "block": "d3",
+          "title": "Passbook statement",
+          "type": "document",
+          "start": 1797764267136,
+          "end": 1797764267914,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "e2",
+          "title": "PPO family table",
+          "type": "extract",
+          "start": 1797764268783,
+          "end": 1797764272976,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: ppo_number (a code written with no spaces; PPO number exactly as printed, with the slashes Leave it empty if you cannot read it clearly; never guess.), pensioner_name (text; Name of pensioner Leave it empty if you cannot read it clearly; never guess.), retirement_date (a date written DD/MM/YYYY; Date of retirement Leave it empty if you cannot read it clearly; never guess.), nominee_name (text; From the family details table: the name in the row whose 'Family pension nominee' column says Yes (not simply the first row) Leave it empty if you cannot read it clearly; never guess.), nominee_relation (text; Relationship in that same row Leave it empty if you cannot read it clearly; never guess.). Use null for anything that is not on the page.",
+          "answer": "{\"ppo_number\": \"PPO/PB/2016/021590\", \"pensioner_name\": \"Gurpreet Kaur Sandhu\", \"retirement_date\": \"31-12-2016\", \"nominee_name\": \"Manpreet Kaur Sandhu\", \"nominee_relation\": \"Daughter\"}\n{\"family\":[{\"name\":\"Harjit Singh Sandhu\",\"relationship\":\"Husband\",\"date_of_birth\":\"1954-09-09\",\"nominee\":\"No\",\"remarks\":\"died 03-2019\"},{\"name\":\"Manpreet Kaur Sandhu\",\"relationship\":\"Daughter\",\"date_of_birth\":\"1990-05-21\",\"nominee\":\"Yes\",\"remarks\":\"disabled, lifelong\"},{\"name\":\"Jaspreet Singh Sandhu\",\"relationship\":\"Son\",\"date_of_birth\":\"1982-10-30\",\"nominee\":\"No\",\"remarks\":null}]}",
+          "retries": 0
+        },
+        {
+          "block": "e3",
+          "title": "Statement table",
+          "type": "extract",
+          "start": 1797764272976,
+          "end": 1797764275464,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: account_holder (text; Account holder name Leave it empty if you cannot read it clearly; never guess.), account_number (a code written with no spaces; Account number, digits only Leave it empty if you cannot read it clearly; never guess.), total_pension_credited (an amount as a plain number, with no currency sign or commas; the 'Total pension credited on this page' amount printed below the table Leave it empty if you cannot read it clearly; never guess.), last_pension_credit_date (a date written DD/MM/YYYY; date of the last row whose description starts with PENSION Leave it empty if you cannot read it clearly; never guess.). Use null for anything that is not on the page.",
+          "answer": "{\"account_holder\": \"Jaspreet Singh Sandhu\", \"account_number\": \"11223300457\", \"total_pension_credited\": 109500, \"last_pension_credit_date\": \"01-08-2026\"}\n{\"pension_credits\":[{\"date\":\"2026-06-01\",\"amount\":36500},{\"date\":\"2026-07-01\",\"amount\":36500},{\"date\":\"2026-08-01\",\"amount\":36500}]}",
+          "retries": 0
+        },
+        {
+          "block": "q1",
+          "title": "Pension paid after death?",
+          "type": "ask",
+          "start": 1797764275464,
+          "end": 1797764277083,
+          "status": "done",
+          "prompt": "What has been found so far:\nDeath certificate, any script: {\"document_title_english\":\"GOVERNMENT OF INDIA - DEATH CERTIFICATE\",\"name_as_printed\":\"Gurpreet Kaur Sandhu\",\"deceased_name_english\":\"Gurpreet Kaur Sandhu\",\"date_of_death\":\"08/08/2026\",\"registration_number\":\"DLUD202612933\",\"cause_of_death\":null}\nPPO family table: {\"ppo_number\":\"PPO/PB/2016/021590\",\"pensioner_name\":\"Gurpreet Kaur Sandhu\",\"retirement_date\":\"31/12/2016\",\"nominee_name\":\"Manpreet Kaur Sandhu\",\"nominee_relation\":\"Daughter\",\"family\":[{\"name\":\"Harjit Singh Sandhu\",\"relationship\":\"Husband\",\"date_of_birth\":\"09/09/1954\",\"nominee\":\"No\",\"remarks\":\"died 03-2019\"},{\"name\":\"Manpreet Kaur Sandhu\",\"relationship\":\"Daughter\",\"date_of_birth\":\"21/05/1990\",\"nominee\":\"Yes\",\"remarks\":\"disabled, lifelong\"},{\"name\":\"Jaspreet Singh Sandhu\",\"relationship\":\"Son\",\"date_of_birth\":\"30/10/1982\",\"nominee\":\"No\",\"remarks\":null}]}\nStatement table: {\"account_holder\":\"Jaspreet Singh Sandhu\",\"account_number\":\"11223300457\",\"total_pension_credited\":109500,\"last_pension_credit_date\":\"01/08/2026\",\"pension_credits\":[{\"date\":\"01/06/2026\",\"amount\":36500},{\"date\":\"01/07/2026\",\"amount\":36500},{\"date\":\"01/08/2026\",\"amount\":36500}]}\n\nThe date of death is the date_of_death value in 'What has been found so far' above (written DD/MM/YYYY). Look at the rows on this page whose description starts with PENSION. Write the date of every such row that is later than the date of death, then add up their credit amounts. Reply on one line: AFTER DEATH: <dates, or none> | TOTAL: <rupees, 0 if none>. Only if date_of_death above is null, reply CANNOT TELL.",
+          "answer": "AFTER DEATH: 01/08/2026 | TOTAL: 36500",
+          "retries": 1
+        },
+        {
+          "block": "q2",
+          "title": "Family table, masked (OCR 3.0 prompt)",
+          "type": "ask",
+          "start": 1797764277083,
+          "end": 1797764278543,
+          "status": "done",
+          "prompt": "Read only the family details table (Part III). Return it as a JSON array of objects with keys name, relationship, nominee. Leave out the dates of birth and everything outside the table. Do not add any other text.",
+          "answer": "```json\n[\n  {\n    \"name\": \"Harjit Singh Sandhu\",\n    \"relationship\": \"Husband\",\n    \"nominee\": \"No\"\n  },\n  {\n    \"name\": \"Manpreet Kaur Sandhu\",\n    \"relationship\": \"Daughter\",\n    \"nominee\": \"Yes\"\n  },\n  {\n    \"name\": \"Jaspreet Singh Sandhu\",\n    \"relationship\": \"Son\",\n    \"nominee\": \"No\"\n  }\n]\n```",
+          "retries": 0
+        },
+        {
+          "block": "c1",
+          "title": "Deep-read checks",
+          "type": "check",
+          "start": 1797764278543,
+          "end": 1797764278543,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        }
+      ]
+    }
+  }
+]

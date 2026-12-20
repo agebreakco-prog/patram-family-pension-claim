@@ -1,0 +1,155 @@
+[
+  {
+    "run": 1,
+    "file": "death_cert.png",
+    "status": "failed",
+    "error": "Something went wrong. Try again.",
+    "decision": null,
+    "facts": {
+      "e1": {
+        "document_title_english": "GOVERNMENT OF INDIA - DEATH CERTIFICATE",
+        "name_as_printed": "Ramesh Kumar Verma",
+        "deceased_name_english": "Ramesh Kumar Verma",
+        "date_of_death": "14/09/2026",
+        "registration_number": "DNEW202620727",
+        "cause_of_death": null
+      },
+      "e2": {
+        "ppo_number": "PPO/DL/2011/048213",
+        "pensioner_name": "Ramesh Kumar Verma",
+        "retirement_date": "31/03/2011",
+        "nominee_name": "Sunita Verma",
+        "nominee_relation": "Wife",
+        "family": [
+          {
+            "name": "Sunita Verma",
+            "relationship": "Wife",
+            "date_of_birth": "12/04/1958",
+            "nominee": "Yes",
+            "remarks": null
+          },
+          {
+            "name": "Amit Verma",
+            "relationship": "Son",
+            "date_of_birth": "03/01/1984",
+            "nominee": "No",
+            "remarks": null
+          },
+          {
+            "name": "Neha Verma",
+            "relationship": "Daughter",
+            "date_of_birth": "19/08/1987",
+            "nominee": "No",
+            "remarks": null
+          }
+        ]
+      },
+      "e3": {
+        "account_holder": "Sunita Verma",
+        "account_number": "30112045567",
+        "total_pension_credited": 93000,
+        "last_pension_credit_date": "01/09/2026",
+        "pension_credits": [
+          {
+            "date": "01/07/2026",
+            "amount": 31000
+          },
+          {
+            "date": "01/08/2026",
+            "amount": 31000
+          },
+          {
+            "date": "01/09/2026",
+            "amount": 31000
+          }
+        ]
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: death_cert.png",
+      "startedAt": 1797764005253,
+      "endedAt": 1797764017593,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "Death certificate",
+          "type": "document",
+          "start": 1797764005254,
+          "end": 1797764007474,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "d2",
+          "title": "Pension Payment Order",
+          "type": "document",
+          "start": 1797764007474,
+          "end": 1797764009615,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "e1",
+          "title": "Death certificate, any script",
+          "type": "extract",
+          "start": 1797764007475,
+          "end": 1797764010576,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: document_title_english (text; the page title, translated into English if it is printed in Hindi. Empty if the page is blank.), name_as_printed (text; Name of the deceased exactly as printed, in the script printed (Devanagari or Latin) Leave it empty if you cannot read it clearly; never guess.), deceased_name_english (text; Name of the deceased in Latin letters; if it is printed only in Devanagari, transliterate it (e.g. रमेश -> Ramesh) Leave it empty if you cannot read it clearly; never guess.), date_of_death (a date written DD/MM/YYYY; Date of death as DD-MM-YYYY; convert Devanagari digits to 0-9 Leave it empty if you cannot read it clearly; never guess.), registration_number (a code written with no spaces; Registration number exactly as printed; empty if any part is covered or smudged Leave it empty if you cannot read it clearly; never guess.), cause_of_death (text; Cause of death, only if it is printed on this page; otherwise empty Leave it empty if you cannot read it clearly; never guess.). Use null for anything that is not on the page.",
+          "answer": "```json\n{\n  \"document_title_english\": \"GOVERNMENT OF INDIA - DEATH CERTIFICATE\",\n  \"name_as_printed\": \"Ramesh Kumar Verma\",\n  \"deceased_name_english\": \"Ramesh Kumar Verma\",\n  \"date_of_death\": \"14-09-2026\",\n  \"registration_number\": \"D-NEW-2026-20727\",\n  \"cause_of_death\": null\n}\n```",
+          "retries": 0
+        },
+        {
+          "block": "d3",
+          "title": "Passbook statement",
+          "type": "document",
+          "start": 1797764009615,
+          "end": 1797764011403,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "e2",
+          "title": "PPO family table",
+          "type": "extract",
+          "start": 1797764010576,
+          "end": 1797764014561,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: ppo_number (a code written with no spaces; PPO number exactly as printed, with the slashes Leave it empty if you cannot read it clearly; never guess.), pensioner_name (text; Name of pensioner Leave it empty if you cannot read it clearly; never guess.), retirement_date (a date written DD/MM/YYYY; Date of retirement Leave it empty if you cannot read it clearly; never guess.), nominee_name (text; From the family details table: the name in the row whose 'Family pension nominee' column says Yes (not simply the first row) Leave it empty if you cannot read it clearly; never guess.), nominee_relation (text; Relationship in that same row Leave it empty if you cannot read it clearly; never guess.). Use null for anything that is not on the page.",
+          "answer": "{\"ppo_number\": \"PPO/DL/2011/048213\", \"pensioner_name\": \"Ramesh Kumar Verma\", \"retirement_date\": \"31/03/2011\", \"nominee_name\": \"Sunita Verma\", \"nominee_relation\": \"Wife\"}\n{\"family\":[{\"name\":\"Sunita Verma\",\"relationship\":\"Wife\",\"date_of_birth\":\"1958-04-12\",\"nominee\":\"Yes\",\"remarks\":null},{\"name\":\"Amit Verma\",\"relationship\":\"Son\",\"date_of_birth\":\"1984-01-03\",\"nominee\":\"No\",\"remarks\":null},{\"name\":\"Neha Verma\",\"relationship\":\"Daughter\",\"date_of_birth\":\"1987-08-19\",\"nominee\":\"No\",\"remarks\":null}]}",
+          "retries": 0
+        },
+        {
+          "block": "e3",
+          "title": "Statement table",
+          "type": "extract",
+          "start": 1797764014561,
+          "end": 1797764017165,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: account_holder (text; Account holder name Leave it empty if you cannot read it clearly; never guess.), account_number (a code written with no spaces; Account number, digits only Leave it empty if you cannot read it clearly; never guess.), total_pension_credited (an amount as a plain number, with no currency sign or commas; the 'Total pension credited on this page' amount printed below the table Leave it empty if you cannot read it clearly; never guess.), last_pension_credit_date (a date written DD/MM/YYYY; date of the last row whose description starts with PENSION Leave it empty if you cannot read it clearly; never guess.). Use null for anything that is not on the page.",
+          "answer": "{\"account_holder\": \"Sunita Verma\", \"account_number\": \"30112045567\", \"total_pension_credited\": 93000, \"last_pension_credit_date\": \"01-09-2026\"}\n{\"pension_credits\":[{\"date\":\"2026-07-01\",\"amount\":31000},{\"date\":\"2026-08-01\",\"amount\":31000},{\"date\":\"2026-09-01\",\"amount\":31000}]}",
+          "retries": 0
+        },
+        {
+          "block": "q1",
+          "title": "Pension paid after death?",
+          "type": "ask",
+          "start": 1797764017165,
+          "end": 1797764017593,
+          "status": "error",
+          "prompt": "What has been found so far:\nDeath certificate, any script: {\"document_title_english\":\"GOVERNMENT OF INDIA - DEATH CERTIFICATE\",\"name_as_printed\":\"Ramesh Kumar Verma\",\"deceased_name_english\":\"Ramesh Kumar Verma\",\"date_of_death\":\"14/09/2026\",\"registration_number\":\"DNEW202620727\",\"cause_of_death\":null}\nPPO family table: {\"ppo_number\":\"PPO/DL/2011/048213\",\"pensioner_name\":\"Ramesh Kumar Verma\",\"retirement_date\":\"31/03/2011\",\"nominee_name\":\"Sunita Verma\",\"nominee_relation\":\"Wife\",\"family\":[{\"name\":\"Sunita Verma\",\"relationship\":\"Wife\",\"date_of_birth\":\"12/04/1958\",\"nominee\":\"Yes\",\"remarks\":null},{\"name\":\"Amit Verma\",\"relationship\":\"Son\",\"date_of_birth\":\"03/01/1984\",\"nominee\":\"No\",\"remarks\":null},{\"name\":\"Neha Verma\",\"relationship\":\"Daughter\",\"date_of_birth\":\"19/08/1987\",\"nominee\":\"No\",\"remarks\":null}]}\nStatement table: {\"account_holder\":\"Sunita Verma\",\"account_number\":\"30112045567\",\"total_pension_credited\":93000,\"last_pension_credit_date\":\"01/09/2026\",\"pension_credits\":[{\"date\":\"01/07/2026\",\"amount\":31000},{\"date\":\"01/08/2026\",\"amount\":31000},{\"date\":\"01/09/2026\",\"amount\":31000}]}\n\nUsing the date of death found by the earlier blocks, list every PENSION credit on this page dated AFTER the date of death, then add up those amounts. Answer in one line exactly like: AFTER DEATH: 01-11-2026, 01-12-2026 | TOTAL: 48000 | or AFTER DEATH: none | TOTAL: 0. If the date of death was not found, answer CANNOT TELL.",
+          "answer": "",
+          "retries": 0,
+          "error": "Something went wrong. Try again."
+        }
+      ]
+    }
+  }
+]

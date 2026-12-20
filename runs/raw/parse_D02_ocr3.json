@@ -1,0 +1,27 @@
+{
+  "tool": "Playground Parse (solution page), 2026-12-20, 10 credits",
+  "file": "runs/upload_deep/D02_death_cert.png",
+  "output_format": "JSON",
+  "ocr3_instructions": "Keep Hindi in Devanagari and English in Latin letters. Copy every number exactly as printed, digit by digit, including Devanagari digits. Leave out the footer.",
+  "output_as_written": {
+    "pages": [
+      {
+        "page": 1,
+        "content": {
+          "title": "भारत सरकार - मृत्यु प्रमाण पत्र",
+          "subtitle": "जन्म और मृत्यु रजिस्ट्रीकरण अधिनियम, 1969 की धारा 12/17 के अंतर्गत जारी",
+          "fields": {
+            "मृतक का नाम": "अब्दुल रहीम शेख",
+            "लिंग": "पुरुष",
+            "मृत्यु की तिथि": "०२-११-२०२६",
+            "मृत्यु का स्थान": "पुणे",
+            "पंजीकरण संख्या": "D-PUN-2026-77300",
+            "पंजीकरण की तिथि": "१८-११-२०२६",
+            "जारीकर्ता": "रजिस्ट्रार, जन्म एवं मृत्यु, पुणे"
+          }
+        }
+      }
+    ]
+  },
+  "note": "Copied by hand from the Parse result panel ('As written' view); the solution page has no batch download."
+}
