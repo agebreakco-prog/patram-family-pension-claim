@@ -89,3 +89,7 @@ The bilingual case (C19) and the handwriting case (S04) need a Devanagari font a
 ## Licence
 
 MIT, see [LICENSE](LICENSE).
+
+## AI disclosure
+
+Created by AI (Claude, by Anthropic) at Mick Paja's direction.
